@@ -56,3 +56,7 @@ Um dos pontos que exigiu mais atenção foi a validação dos resultados, princi
 Como aprendizado, considero que preciso continuar desenvolvendo minha capacidade de interpretar códigos, investigar erros e compreender as decisões técnicas, sem depender exclusivamente das sugestões de uma ferramenta de IA.
 
 Em um próximo projeto, procuraria planejar melhor os testes desde o início, principalmente para situações de dados vazios, grandes volumes e falhas de infraestrutura.
+
+# uso da IA para escrever os readme 
+
+usei tambem a ia para deixar meus textos mais formal e mais explicativo pois estava com dificuldade para poder deixar mais formatado 
