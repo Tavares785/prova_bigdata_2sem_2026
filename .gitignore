@@ -30,3 +30,7 @@ credentials
 *.key
 
 .DS_Store
+
+# Saidas locais dos estagios (regeneraveis por scripts/run_all.sh)
+out/
+out_escala/
