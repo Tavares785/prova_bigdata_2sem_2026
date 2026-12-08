@@ -1,0 +1,20 @@
+EV-TST-06 - Estagio ml
+Comando: docker run --rm --network none ... mercadofacil:fase4 bash /ev/evall.sh (pytest tests/test_ml.py; ./run.sh ml ...)
+Data/hora: 2026-12-07T17:30:38-03:00
+Diretorio: /app (imagem mercadofacil:fase4, --network none, Python 3.10, JDK 17; codigo copiado na imagem, sem mount)
+Resultado: APROVADO (4 testes passaram; run.sh saiu com 0)
+======================================================================
+### pytest tests/test_ml.py
+....                                                                     [100%]
+4 passed in 7.04s
+exit=0
+
+### execucao pelo run.sh
+$ ./run.sh ml --input /app/data/amostra/features.parquet --output /out/saidas/ml_metrics.json
+exit=0
+
+### saida ml_metrics.json
+{
+  "accuracy": 0.9444
+}
+

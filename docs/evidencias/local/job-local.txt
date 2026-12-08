@@ -1,0 +1,182 @@
+EV-LOC-03 - Job ETL local (raw -> silver/quarentena -> gold) e comparacao com o estagio sql
+Comando: python aws-lab/scripts/run_local.py --raw <base> --saida <dir>
+Data/hora: 2026-12-07T18:12:04-03:00
+Diretorio: /app (imagem mercadofacil:fase4, --network none, 8 vCPU, VM Docker de 3,96 GB, ETL_DRIVER_MEMORY=2g)
+Resultado: APROVADO: volume pequeno (20 000 eventos) e escala (5 000 000 eventos); gold receita_por_categoria IGUAL ao estagio sql nas duas; exit=0
+======================================================================
+### 1. volume pequeno (aws-lab/data/pequeno, 20 000 eventos)
+$ python aws-lab/scripts/run_local.py --raw aws-lab/data/pequeno --saida /tmp/etl-local
+ERROR StatusConsoleListener Could not determine local host name
+ java.net.UnknownHostException: e3a661b0965f: e3a661b0965f: Temporary failure in name resolution
+	at java.base/java.net.InetAddress.getLocalHost(InetAddress.java:1671)
+	at org.apache.logging.log4j.core.util.NetUtils.getLocalHostname(NetUtils.java:56)
+	at org.apache.logging.log4j.core.LoggerContext.lambda$setConfiguration$0(LoggerContext.java:615)
+	at java.base/java.util.concurrent.ConcurrentHashMap.computeIfAbsent(ConcurrentHashMap.java:1708)
+	at org.apache.logging.log4j.core.LoggerContext.setConfiguration(LoggerContext.java:615)
+	at org.apache.logging.log4j.core.LoggerContext.reconfigure(LoggerContext.java:694)
+	at org.apache.logging.log4j.core.LoggerContext.setConfigLocation(LoggerContext.java:679)
+	at org.apache.spark.internal.Logging.initializeLogging(Logging.scala:139)
+	at org.apache.spark.internal.Logging.initializeLogIfNecessary(Logging.scala:114)
+	at org.apache.spark.internal.Logging.initializeLogIfNecessary$(Logging.scala:108)
+	at org.apache.spark.deploy.SparkSubmit.initializeLogIfNecessary(SparkSubmit.scala:76)
+	at org.apache.spark.deploy.SparkSubmit.doSubmit(SparkSubmit.scala:84)
+	at org.apache.spark.deploy.SparkSubmit$$anon$2.doSubmit(SparkSubmit.scala:1120)
+	at org.apache.spark.deploy.SparkSubmit$.main(SparkSubmit.scala:1129)
+	at org.apache.spark.deploy.SparkSubmit.main(SparkSubmit.scala)
+Caused by: java.net.UnknownHostException: e3a661b0965f: Temporary failure in name resolution
+	at java.base/java.net.Inet6AddressImpl.lookupAllHostAddr(Native Method)
+	at java.base/java.net.InetAddress$PlatformNameService.lookupAllHostAddr(InetAddress.java:934)
+	at java.base/java.net.InetAddress.getAddressesFromNameService(InetAddress.java:1543)
+	at java.base/java.net.InetAddress$NameServiceAddresses.get(InetAddress.java:852)
+	at java.base/java.net.InetAddress.getAllByName0(InetAddress.java:1533)
+	at java.base/java.net.InetAddress.getLocalHost(InetAddress.java:1666)
+	... 14 more
+ERROR StatusConsoleListener Could not determine local host name
+ java.net.UnknownHostException: e3a661b0965f: e3a661b0965f: Temporary failure in name resolution
+	at java.base/java.net.InetAddress.getLocalHost(InetAddress.java:1671)
+	at org.apache.logging.log4j.core.util.NetUtils.getLocalHostname(NetUtils.java:56)
+	at org.apache.logging.log4j.core.LoggerContext.lambda$setConfiguration$0(LoggerContext.java:615)
+	at java.base/java.util.concurrent.ConcurrentHashMap.computeIfAbsent(ConcurrentHashMap.java:1708)
+	at org.apache.logging.log4j.core.LoggerContext.setConfiguration(LoggerContext.java:615)
+	at org.apache.logging.log4j.core.LoggerContext.reconfigure(LoggerContext.java:694)
+	at org.apache.logging.log4j.core.LoggerContext.reconfigure(LoggerContext.java:711)
+	at org.apache.spark.internal.Logging$.uninitialize(Logging.scala:220)
+	at org.apache.spark.deploy.SparkSubmit.org$apache$spark$deploy$SparkSubmit$$runMain(SparkSubmit.scala:967)
+	at org.apache.spark.deploy.SparkSubmit.doRunMain$1(SparkSubmit.scala:194)
+	at org.apache.spark.deploy.SparkSubmit.submit(SparkSubmit.scala:217)
+	at org.apache.spark.deploy.SparkSubmit.doSubmit(SparkSubmit.scala:91)
+	at org.apache.spark.deploy.SparkSubmit$$anon$2.doSubmit(SparkSubmit.scala:1120)
+	at org.apache.spark.deploy.SparkSubmit$.main(SparkSubmit.scala:1129)
+	at org.apache.spark.deploy.SparkSubmit.main(SparkSubmit.scala)
+Caused by: java.net.UnknownHostException: e3a661b0965f: Temporary failure in name resolution
+	at java.base/java.net.Inet6AddressImpl.lookupAllHostAddr(Native Method)
+	at java.base/java.net.InetAddress$PlatformNameService.lookupAllHostAddr(InetAddress.java:934)
+	at java.base/java.net.InetAddress.getAddressesFromNameService(InetAddress.java:1543)
+	at java.base/java.net.InetAddress$NameServiceAddresses.get(InetAddress.java:852)
+	at java.base/java.net.InetAddress.getAllByName0(InetAddress.java:1533)
+	at java.base/java.net.InetAddress.getLocalHost(InetAddress.java:1666)
+	... 14 more
+job_local_segundos: 31.38
+resumo: {'raw_linhas': 20000, 'silver_linhas': 20000, 'quarentena_por_motivo': {}}
+## gold/receita_por_categoria (5 linhas)
+  casa,91298.55
+  eletronicos,92897.71
+  esporte,95531.10
+  livros,99081.99
+  moda,107189.71
+## gold/receita_diaria (14 linhas)
+  2024-01-01,31834.39,131
+  2024-01-02,34657.55,141
+  2024-01-03,34909.42,142
+  2024-01-04,34281.43,132
+  2024-01-05,34009.27,147
+  2024-01-06,36161.75,150
+  2024-01-07,40476.21,160
+  2024-01-08,40068.00,158
+  2024-01-09,31875.77,126
+  2024-01-10,27024.27,121
+  2024-01-11,39104.76,153
+  2024-01-12,34529.43,147
+  2024-01-13,32232.79,142
+  2024-01-14,34834.02,137
+## gold/funil_por_tipo (3 linhas)
+  add_to_cart,5899
+  purchase,1987
+  view,12114
+comparacao_gold_vs_estagio_sql: IGUAIS
+  casa: gold=91298.55 sql=91298.55
+  eletronicos: gold=92897.71 sql=92897.71
+  esporte: gold=95531.10 sql=95531.10
+  livros: gold=99081.99 sql=99081.99
+  moda: gold=107189.71 sql=107189.71
+exit=0
+/tmp/etl-local/gold/funil_por_tipo/part-00000-ec32f395-222e-4a45-82aa-663b9434aff0-c000.snappy.parquet
+/tmp/etl-local/gold/receita_diaria/part-00000-f04ef59d-c344-4113-9ce5-8ee95de41c99-c000.snappy.parquet
+/tmp/etl-local/gold/receita_por_categoria/part-00000-297f291c-7d29-42eb-8cfe-ae7bc4a8bcbe-c000.snappy.parquet
+/tmp/etl-local/quarentena/part-00000-b4fb5d20-3104-42a8-9e5a-6bd67a2aa0a7-c000.json
+/tmp/etl-local/silver/events/mes=2024-01/part-00000-162c69e9-dbec-4682-a515-e1cfbaf261b3.c000.snappy.parquet
+
+### 2. escala (aws-lab/data/escala, 5 000 000 eventos, 623,65 MiB de events.jsonl)
+$ python aws-lab/scripts/run_local.py --raw aws-lab/data/escala --saida /tmp/etl-escala
+ERROR StatusConsoleListener Could not determine local host name
+ java.net.UnknownHostException: e3a661b0965f: e3a661b0965f: Temporary failure in name resolution
+	at java.base/java.net.InetAddress.getLocalHost(InetAddress.java:1671)
+	at org.apache.logging.log4j.core.util.NetUtils.getLocalHostname(NetUtils.java:56)
+	at org.apache.logging.log4j.core.LoggerContext.lambda$setConfiguration$0(LoggerContext.java:615)
+	at java.base/java.util.concurrent.ConcurrentHashMap.computeIfAbsent(ConcurrentHashMap.java:1708)
+	at org.apache.logging.log4j.core.LoggerContext.setConfiguration(LoggerContext.java:615)
+	at org.apache.logging.log4j.core.LoggerContext.reconfigure(LoggerContext.java:694)
+	at org.apache.logging.log4j.core.LoggerContext.setConfigLocation(LoggerContext.java:679)
+	at org.apache.spark.internal.Logging.initializeLogging(Logging.scala:139)
+	at org.apache.spark.internal.Logging.initializeLogIfNecessary(Logging.scala:114)
+	at org.apache.spark.internal.Logging.initializeLogIfNecessary$(Logging.scala:108)
+	at org.apache.spark.deploy.SparkSubmit.initializeLogIfNecessary(SparkSubmit.scala:76)
+	at org.apache.spark.deploy.SparkSubmit.doSubmit(SparkSubmit.scala:84)
+	at org.apache.spark.deploy.SparkSubmit$$anon$2.doSubmit(SparkSubmit.scala:1120)
+	at org.apache.spark.deploy.SparkSubmit$.main(SparkSubmit.scala:1129)
+	at org.apache.spark.deploy.SparkSubmit.main(SparkSubmit.scala)
+Caused by: java.net.UnknownHostException: e3a661b0965f: Temporary failure in name resolution
+	at java.base/java.net.Inet6AddressImpl.lookupAllHostAddr(Native Method)
+	at java.base/java.net.InetAddress$PlatformNameService.lookupAllHostAddr(InetAddress.java:934)
+	at java.base/java.net.InetAddress.getAddressesFromNameService(InetAddress.java:1543)
+	at java.base/java.net.InetAddress$NameServiceAddresses.get(InetAddress.java:852)
+	at java.base/java.net.InetAddress.getAllByName0(InetAddress.java:1533)
+	at java.base/java.net.InetAddress.getLocalHost(InetAddress.java:1666)
+	... 14 more
+ERROR StatusConsoleListener Could not determine local host name
+ java.net.UnknownHostException: e3a661b0965f: e3a661b0965f: Temporary failure in name resolution
+	at java.base/java.net.InetAddress.getLocalHost(InetAddress.java:1671)
+	at org.apache.logging.log4j.core.util.NetUtils.getLocalHostname(NetUtils.java:56)
+	at org.apache.logging.log4j.core.LoggerContext.lambda$setConfiguration$0(LoggerContext.java:615)
+	at java.base/java.util.concurrent.ConcurrentHashMap.computeIfAbsent(ConcurrentHashMap.java:1708)
+	at org.apache.logging.log4j.core.LoggerContext.setConfiguration(LoggerContext.java:615)
+	at org.apache.logging.log4j.core.LoggerContext.reconfigure(LoggerContext.java:694)
+	at org.apache.logging.log4j.core.LoggerContext.reconfigure(LoggerContext.java:711)
+	at org.apache.spark.internal.Logging$.uninitialize(Logging.scala:220)
+	at org.apache.spark.deploy.SparkSubmit.org$apache$spark$deploy$SparkSubmit$$runMain(SparkSubmit.scala:967)
+	at org.apache.spark.deploy.SparkSubmit.doRunMain$1(SparkSubmit.scala:194)
+	at org.apache.spark.deploy.SparkSubmit.submit(SparkSubmit.scala:217)
+	at org.apache.spark.deploy.SparkSubmit.doSubmit(SparkSubmit.scala:91)
+	at org.apache.spark.deploy.SparkSubmit$$anon$2.doSubmit(SparkSubmit.scala:1120)
+	at org.apache.spark.deploy.SparkSubmit$.main(SparkSubmit.scala:1129)
+	at org.apache.spark.deploy.SparkSubmit.main(SparkSubmit.scala)
+Caused by: java.net.UnknownHostException: e3a661b0965f: Temporary failure in name resolution
+	at java.base/java.net.Inet6AddressImpl.lookupAllHostAddr(Native Method)
+	at java.base/java.net.InetAddress$PlatformNameService.lookupAllHostAddr(InetAddress.java:934)
+	at java.base/java.net.InetAddress.getAddressesFromNameService(InetAddress.java:1543)
+	at java.base/java.net.InetAddress$NameServiceAddresses.get(InetAddress.java:852)
+	at java.base/java.net.InetAddress.getAllByName0(InetAddress.java:1533)
+	at java.base/java.net.InetAddress.getLocalHost(InetAddress.java:1666)
+	... 14 more
+job_local_segundos: 1119.06
+resumo: {'raw_linhas': 5000000, 'silver_linhas': 5000000, 'quarentena_por_motivo': {}}
+## gold/receita_por_categoria (5 linhas)
+  casa,25766547.13
+  eletronicos,25745953.17
+  esporte,25076682.32
+  livros,25315759.77
+  moda,25674345.26
+## gold/receita_diaria (3473 linhas; so as 5 primeiras mostradas)
+  2024-01-01,35599.93,149
+  2024-01-02,35572.27,147
+  2024-01-03,35667.18,141
+  2024-01-04,38631.55,147
+  2024-01-05,32596.48,133
+## gold/funil_por_tipo (3 linhas)
+  add_to_cart,1497651
+  purchase,500338
+  view,3002011
+comparacao_gold_vs_estagio_sql: IGUAIS
+  casa: gold=25766547.13 sql=25766547.13
+  eletronicos: gold=25745953.17 sql=25745953.17
+  esporte: gold=25076682.32 sql=25076682.32
+  livros: gold=25315759.77 sql=25315759.77
+  moda: gold=25674345.26 sql=25674345.26
+exit=0
+segundos_totais=1134
+102085459	/tmp/etl-escala/silver
+53908	/tmp/etl-escala/gold
+4112	/tmp/etl-escala/quarentena
+115
+
+Observacao: o stderr do Spark trouxe avisos do log4j 'Could not determine local host name' (container sem rede e sem DNS); nao afetam o resultado. A primeira tentativa em escala, com heap padrao de 1 GB e cache, falhou por OutOfMemoryError; o job foi corrigido (sem cache, ETL_DRIVER_MEMORY=2g) antes desta execucao.

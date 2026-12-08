@@ -1,0 +1,9 @@
+# Copie para terraform.tfvars (ignorado pelo git) e preencha.
+# O ARN fica em AWS Details do Learner Lab. Não coloque credenciais aqui.
+lab_role_arn = "arn:aws:iam::123456789012:role/LabRole"
+bucket_name  = "mercadofacil-<seu-ra>-<sufixo>"
+
+# false (padrão): o destroy falha se o bucket tiver objetos.
+# Use scripts/esvaziar_bucket.sh (pede o nome digitado) ou mude para true
+# antes do destroy final, como o README pede (esvaziar e remover).
+esvaziar_bucket_no_destroy = false

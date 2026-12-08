@@ -1,0 +1,19 @@
+EV-TF-01 - terraform fmt -check e validate
+Comando: terraform -chdir=aws-lab/infra fmt -check -recursive; terraform -chdir=aws-lab/infra validate
+Data/hora: 2026-12-07T18:14:02-03:00
+Diretorio: aws-lab/infra (host Windows; sem credenciais AWS; nenhum plan/apply executado)
+Resultado: fmt_exit=0 validate_exit=0
+======================================================================
+### terraform version
+Terraform v1.15.8
+on windows_amd64
+
+### fmt -check -recursive (saida vazia = formatado)
+
+exit=0
+
+### validate
+Success! The configuration is valid.
+
+
+exit=0

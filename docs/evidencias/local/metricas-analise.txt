@@ -1,0 +1,124 @@
+EV-LOC-05 - Metricas da analise (modelo, linha de base, sentimento x rating)
+Comando: python scripts/metricas_analise.py data/amostra aws-lab/data/pequeno; python scripts/metricas_analise.py aws-lab/data/escala
+Data/hora: 2026-12-07T17:49:37-03:00
+Diretorio: /app (imagem mercadofacil:fase4, --network none)
+Resultado: OK (numeros usados em docs/analise.md)
+======================================================================
+## data/amostra
+### modelo
+linhas: 60  treino: 42  teste: 18
+prevalencia_converteu_total: 0.1000  no_teste: 0.1111
+accuracy_arvore (estagio ml): 0.9444  == ml.calcular_acuracia: 0.9444
+accuracy_linha_de_base_classe_majoritaria: 0.8889
+arvore precision(1): 1.0000  recall(1): 0.5000
+matriz_confusao_arvore [[tn fp] [fn tp]]: [[16, 0], [1, 1]]
+profundidade_arvore: 4  folhas: 7
+importancia_features: {'price': 0.0, 'price_ratio': 0.8319, 'user_bucket': 0.1681}
+crosstab event_type_idx x converteu:
+converteu        0  1
+event_type_idx       
+0               40  0
+1               14  0
+2                0  6
+accuracy_com_event_type_idx (vazamento): 1.0
+### sentimento x rating
+rating | neg | neu | pos | n | rating_medio_por_sentimento
+1 | 5 | 0 | 0 | 5
+2 | 5 | 0 | 0 | 5
+3 | 0 | 3 | 0 | 3
+4 | 0 | 0 | 2 | 2
+sentimento=neg: n=10 rating_medio=1.50
+sentimento=neu: n=3 rating_medio=3.00
+sentimento=pos: n=2 rating_medio=4.00
+concordancia_sentimento_vs_faixa_de_rating: 15/15 = 1.0000
+reviews_rating>=4_classificadas_neg: 0
+textos_distintos: 7 de 15
+       5x  neg  'ruim veio defeito atendimento horrivel'
+       3x  neg  'decepcionado produto fraco perda de dinheiro'
+       2x  neu  'razoavel cumpre o basico sem surpresas'
+       2x  neg  'pessimo quebrou rapido nao recomendo'
+       1x  pos  'otima qualidade entrega rapida satisfeito'
+       1x  neu  'mediano poderia ser melhor mas serve'
+       1x  pos  'produto excelente adorei recomendo muito'
+
+## aws-lab/data/pequeno
+### modelo
+linhas: 20000  treino: 14000  teste: 6000
+prevalencia_converteu_total: 0.0993  no_teste: 0.1005
+accuracy_arvore (estagio ml): 0.8165  == ml.calcular_acuracia: 0.8165
+accuracy_linha_de_base_classe_majoritaria: 0.8995
+arvore precision(1): 0.1121  recall(1): 0.1194
+matriz_confusao_arvore [[tn fp] [fn tp]]: [[4827, 570], [531, 72]]
+profundidade_arvore: 64  folhas: 2327
+importancia_features: {'price': 0.4951, 'price_ratio': 0.3527, 'user_bucket': 0.1522}
+crosstab event_type_idx x converteu:
+converteu           0     1
+event_type_idx             
+0               12114     0
+1                5899     0
+2                   0  1987
+accuracy_com_event_type_idx (vazamento): 1.0
+### sentimento x rating
+rating | neg | neu | pos | n | rating_medio_por_sentimento
+1 | 848 | 0 | 0 | 848
+2 | 806 | 0 | 0 | 806
+3 | 0 | 1632 | 0 | 1632
+4 | 0 | 0 | 804 | 804
+5 | 0 | 0 | 910 | 910
+sentimento=neg: n=1654 rating_medio=1.49
+sentimento=neu: n=1632 rating_medio=3.00
+sentimento=pos: n=1714 rating_medio=4.53
+concordancia_sentimento_vs_faixa_de_rating: 5000/5000 = 1.0000
+reviews_rating>=4_classificadas_neg: 0
+textos_distintos: 9 de 5000
+     586x  neu  'mediano poderia ser melhor mas serve'
+     582x  pos  'produto excelente adorei recomendo muito'
+     568x  pos  'perfeito funcionou super bem gostei bastante'
+     564x  pos  'otima qualidade entrega rapida satisfeito'
+     563x  neg  'pessimo quebrou rapido nao recomendo'
+     557x  neg  'ruim veio defeito atendimento horrivel'
+     549x  neu  'razoavel cumpre o basico sem surpresas'
+     534x  neg  'decepcionado produto fraco perda de dinheiro'
+     497x  neu  'produto ok dentro do esperado nada demais'
+
+$ python scripts/metricas_analise.py aws-lab/data/escala   (executado em 2026-12-07T18:18:36-03:00)
+## aws-lab/data/escala
+### modelo
+linhas: 5000000  treino: 3500000  teste: 1500000
+prevalencia_converteu_total: 0.1001  no_teste: 0.1000
+accuracy_arvore (estagio ml): 0.8112  == ml.calcular_acuracia: 0.8112
+accuracy_linha_de_base_classe_majoritaria: 0.9
+arvore precision(1): 0.0989  recall(1): 0.1097
+matriz_confusao_arvore [[tn fp] [fn tp]]: [[1200281, 149792], [133479, 16448]]
+profundidade_arvore: 143  folhas: 644969
+importancia_features: {'price': 0.6416, 'price_ratio': 0.2649, 'user_bucket': 0.0934}
+crosstab event_type_idx x converteu:
+converteu             0       1
+event_type_idx                 
+0               3002011       0
+1               1497651       0
+2                     0  500338
+accuracy_com_event_type_idx (vazamento): 1.0
+### sentimento x rating
+rating | neg | neu | pos | n | rating_medio_por_sentimento
+1 | 207701 | 0 | 0 | 207701
+2 | 208883 | 0 | 0 | 208883
+3 | 0 | 416760 | 0 | 416760
+4 | 0 | 0 | 208363 | 208363
+5 | 0 | 0 | 208293 | 208293
+sentimento=neg: n=416584 rating_medio=1.50
+sentimento=neu: n=416760 rating_medio=3.00
+sentimento=pos: n=416656 rating_medio=4.50
+concordancia_sentimento_vs_faixa_de_rating: 1250000/1250000 = 1.0000
+reviews_rating>=4_classificadas_neg: 0
+textos_distintos: 9 de 1250000
+  139425x  neg  'pessimo quebrou rapido nao recomendo'
+  139248x  pos  'otima qualidade entrega rapida satisfeito'
+  139011x  neu  'razoavel cumpre o basico sem surpresas'
+  138956x  pos  'perfeito funcionou super bem gostei bastante'
+  138897x  neu  'produto ok dentro do esperado nada demais'
+  138852x  neu  'mediano poderia ser melhor mas serve'
+  138596x  neg  'ruim veio defeito atendimento horrivel'
+  138563x  neg  'decepcionado produto fraco perda de dinheiro'
+  138452x  pos  'produto excelente adorei recomendo muito'
+

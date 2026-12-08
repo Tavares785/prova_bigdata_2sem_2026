@@ -1,0 +1,77 @@
+EV-TST-00 - Testes da CLI
+Data: 2026-12-05 15:39:51
+Comando: python -m pytest -v tests/test_cli.py
+Imagem: mercadofacil:phase3
+
+============================= test session starts ==============================
+platform linux -- Python 3.10.22, pytest-8.2.2, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: /app
+configfile: pytest.ini
+plugins: hypothesis-6.168.0
+collecting ... collected 59 items
+
+tests/test_cli.py::test_run_sh_existe_e_tem_shebang_e_lf PASSED          [  1%]
+tests/test_cli.py::test_sintaxe_bash_valida PASSED                       [  3%]
+tests/test_cli.py::test_run_sh_executavel_direto PASSED                  [  5%]
+tests/test_cli.py::test_sem_argumentos_retorna_2 PASSED                  [  6%]
+tests/test_cli.py::test_estagio_desconhecido_retorna_2 PASSED            [  8%]
+tests/test_cli.py::test_sem_input_retorna_2[wordcount] PASSED            [ 10%]
+tests/test_cli.py::test_sem_input_retorna_2[stream] PASSED               [ 11%]
+tests/test_cli.py::test_sem_input_retorna_2[nosql] PASSED                [ 13%]
+tests/test_cli.py::test_sem_input_retorna_2[rdd] PASSED                  [ 15%]
+tests/test_cli.py::test_sem_input_retorna_2[sql] PASSED                  [ 16%]
+tests/test_cli.py::test_sem_input_retorna_2[ml] PASSED                   [ 18%]
+tests/test_cli.py::test_sem_input_retorna_2[nlp] PASSED                  [ 20%]
+tests/test_cli.py::test_sem_input_retorna_2[dw] PASSED                   [ 22%]
+tests/test_cli.py::test_sem_input_retorna_2[viz] PASSED                  [ 23%]
+tests/test_cli.py::test_sem_input_retorna_2[pipeline] PASSED             [ 25%]
+tests/test_cli.py::test_sem_output_retorna_2[wordcount] PASSED           [ 27%]
+tests/test_cli.py::test_sem_output_retorna_2[stream] PASSED              [ 28%]
+tests/test_cli.py::test_sem_output_retorna_2[nosql] PASSED               [ 30%]
+tests/test_cli.py::test_sem_output_retorna_2[rdd] PASSED                 [ 32%]
+tests/test_cli.py::test_sem_output_retorna_2[sql] PASSED                 [ 33%]
+tests/test_cli.py::test_sem_output_retorna_2[ml] PASSED                  [ 35%]
+tests/test_cli.py::test_sem_output_retorna_2[nlp] PASSED                 [ 37%]
+tests/test_cli.py::test_sem_output_retorna_2[dw] PASSED                  [ 38%]
+tests/test_cli.py::test_sem_output_retorna_2[viz] PASSED                 [ 40%]
+tests/test_cli.py::test_sem_output_retorna_2[pipeline] PASSED            [ 42%]
+tests/test_cli.py::test_entrada_inexistente_retorna_3[wordcount] PASSED  [ 44%]
+tests/test_cli.py::test_entrada_inexistente_retorna_3[stream] PASSED     [ 45%]
+tests/test_cli.py::test_entrada_inexistente_retorna_3[nosql] PASSED      [ 47%]
+tests/test_cli.py::test_entrada_inexistente_retorna_3[rdd] PASSED        [ 49%]
+tests/test_cli.py::test_entrada_inexistente_retorna_3[sql] PASSED        [ 50%]
+tests/test_cli.py::test_entrada_inexistente_retorna_3[ml] PASSED         [ 52%]
+tests/test_cli.py::test_entrada_inexistente_retorna_3[nlp] PASSED        [ 54%]
+tests/test_cli.py::test_entrada_inexistente_retorna_3[dw] PASSED         [ 55%]
+tests/test_cli.py::test_entrada_inexistente_retorna_3[viz] PASSED        [ 57%]
+tests/test_cli.py::test_entrada_inexistente_retorna_3[pipeline] PASSED   [ 59%]
+tests/test_cli.py::test_input_vazio_retorna_2 PASSED                     [ 61%]
+tests/test_cli.py::test_output_diretorio_retorna_2 PASSED                [ 62%]
+tests/test_cli.py::test_abreviacao_de_opcao_nao_e_aceita PASSED          [ 64%]
+tests/test_cli.py::test_api_sem_input_retorna_2 PASSED                   [ 66%]
+tests/test_cli.py::test_api_entrada_inexistente_retorna_3 PASSED         [ 67%]
+tests/test_cli.py::test_api_nao_aceita_output PASSED                     [ 69%]
+tests/test_cli.py::test_api_porta_invalida_retorna_2[abc] PASSED         [ 71%]
+tests/test_cli.py::test_api_porta_invalida_retorna_2[0] PASSED           [ 72%]
+tests/test_cli.py::test_api_porta_invalida_retorna_2[70000] PASSED       [ 74%]
+tests/test_cli.py::test_api_porta_invalida_retorna_2[-1] PASSED          [ 76%]
+tests/test_cli.py::test_api_porta_invalida_retorna_2[] PASSED            [ 77%]
+tests/test_cli.py::test_estagio_nao_implementado_falha_com_mensagem[wordcount] PASSED [ 79%]
+tests/test_cli.py::test_estagio_nao_implementado_falha_com_mensagem[stream] PASSED [ 81%]
+tests/test_cli.py::test_estagio_nao_implementado_falha_com_mensagem[nosql] PASSED [ 83%]
+tests/test_cli.py::test_estagio_nao_implementado_falha_com_mensagem[rdd] PASSED [ 84%]
+tests/test_cli.py::test_estagio_nao_implementado_falha_com_mensagem[sql] PASSED [ 86%]
+tests/test_cli.py::test_estagio_nao_implementado_falha_com_mensagem[ml] PASSED [ 88%]
+tests/test_cli.py::test_estagio_nao_implementado_falha_com_mensagem[nlp] PASSED [ 89%]
+tests/test_cli.py::test_estagio_nao_implementado_falha_com_mensagem[dw] PASSED [ 91%]
+tests/test_cli.py::test_estagio_nao_implementado_falha_com_mensagem[viz] PASSED [ 93%]
+tests/test_cli.py::test_estagio_nao_implementado_falha_com_mensagem[pipeline] PASSED [ 94%]
+tests/test_cli.py::test_api_nao_implementado_falha_com_mensagem PASSED   [ 96%]
+tests/test_cli.py::test_executa_de_outro_diretorio_com_caminhos_relativos PASSED [ 98%]
+tests/test_cli.py::test_diretorio_de_trabalho_do_chamador_nao_e_alterado PASSED [100%]
+
+============================= 59 passed in 11.23s ==============================
+
+CODIGO_DE_SAIDA=0

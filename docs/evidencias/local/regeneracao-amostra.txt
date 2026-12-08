@@ -1,0 +1,55 @@
+EV-LOC-02 - Regeneracao e comparacao da amostra
+Data: 2026-12-05 15:44:12
+Imagem Docker: mercadofacil:phase3
+Comando: python gerar_dados.py --modo amostra --seed 42 --saida /saida
+Diretorio temporario: C:\prova-gustavo-2sem\docs\evidencias\local\saidas-amostra\execucao-20261205-154407
+Codigo de saida do gerador: 0
+
+=== SAIDA REAL DO GERADOR ===
+[gerar_dados] modo=amostra seed=42 volume=60 saida=/saida
+[gerar_dados] events=60 products=10 reviews=15
+[gerar_dados] escrito: /saida/titles.txt
+[gerar_dados] escrito: /saida/events.jsonl
+[gerar_dados] escrito: /saida/events.parquet
+[gerar_dados] escrito: /saida/products.json
+[gerar_dados] escrito: /saida/products.parquet
+[gerar_dados] escrito: /saida/reviews.jsonl
+[gerar_dados] escrito: /saida/features.parquet
+
+=== COMPARACOES ===
+events.jsonl | Comparação textual após normalização CRLF/CR para LF | IGUAL
+Hash original: F1A4B762BD794C2FF6CD3613A235F679E9D449C88EF6FCB022B685418C36A25A
+Hash gerado: 44A68AF1C009EB4BF2CE76E8B5F596A1593F3256BC1DB7DB895754569FFF8009
+Detalhe: Original=CRLF presente; gerado=LF
+
+events.parquet | SHA-256 byte a byte | IGUAL
+Hash original: F68384D0D426F17F64162546E10849723987A54BB15ED1FF9C565D443CDF0900
+Hash gerado: F68384D0D426F17F64162546E10849723987A54BB15ED1FF9C565D443CDF0900
+Detalhe: Binário
+
+features.parquet | SHA-256 byte a byte | IGUAL
+Hash original: 92450A1BE534DFE164C12D03460D1C9E47580BAE690B54EBE4D8878B6CAB9D26
+Hash gerado: 92450A1BE534DFE164C12D03460D1C9E47580BAE690B54EBE4D8878B6CAB9D26
+Detalhe: Binário
+
+products.json | Comparação textual após normalização CRLF/CR para LF | IGUAL
+Hash original: B8A97A04AAE4511619DFF280F5643408EDB483579F775C9F33AF4E46031F3BEF
+Hash gerado: 08B75720EBD359170EFC5D48FA3DA9202F7244795BFD7B99E0F27DC9A42EB693
+Detalhe: Original=CRLF presente; gerado=LF
+
+products.parquet | SHA-256 byte a byte | IGUAL
+Hash original: A7603C76C67A627D95C0716F516E725F4973AEEEA4CA1225421D13B1D0FF3BD8
+Hash gerado: A7603C76C67A627D95C0716F516E725F4973AEEEA4CA1225421D13B1D0FF3BD8
+Detalhe: Binário
+
+reviews.jsonl | Comparação textual após normalização CRLF/CR para LF | IGUAL
+Hash original: B9F86DD5C2DCDA502D2A5723EB66166825865C27CD628217AE8E0A04781ACFA5
+Hash gerado: BFA087E1E4EF03F624ACF67519D5FAF969356F37BF7AA5A926CE5F170BA21B90
+Detalhe: Original=CRLF presente; gerado=LF
+
+titles.txt | Comparação textual após normalização CRLF/CR para LF | IGUAL
+Hash original: 3996B1DDD1415144A35EDB2DE9B352551673F750F144D05F51374E24ECF69F11
+Hash gerado: E2899F6F0AEC1E3052E83CF0BA1E1B0B01C66016BF5989853BD130B8B5DD45AB
+Detalhe: Original=CRLF presente; gerado=LF
+
+COMPARACAO_APROVADA=True

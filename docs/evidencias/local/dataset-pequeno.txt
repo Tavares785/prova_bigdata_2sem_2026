@@ -1,0 +1,50 @@
+EV-LOC-08 - Dataset de volume pequeno (20 000 eventos)
+Comando: python gerar_dados.py --modo escala --seed 42 --volume 20000 --saida aws-lab/data/pequeno
+Data/hora: 2026-12-07T17:44:01-03:00
+Diretorio: /app (imagem mercadofacil:fase4, --network none)
+Resultado: OK (exit=0)
+======================================================================
+$ python gerar_dados.py --modo escala --seed 42 --volume 20000 --saida aws-lab/data/pequeno
+[gerar_dados] modo=escala seed=42 volume=20000 saida=aws-lab/data/pequeno
+[gerar_dados] events=20000 products=1000 reviews=5000
+[gerar_dados] escrito: aws-lab/data/pequeno/titles.txt
+[gerar_dados] escrito: aws-lab/data/pequeno/events.jsonl
+[gerar_dados] escrito: aws-lab/data/pequeno/events.parquet
+[gerar_dados] escrito: aws-lab/data/pequeno/products.json
+[gerar_dados] escrito: aws-lab/data/pequeno/products.parquet
+[gerar_dados] escrito: aws-lab/data/pequeno/reviews.jsonl
+[gerar_dados] escrito: aws-lab/data/pequeno/features.parquet
+exit=0
+
+### medicao
+2583440	aws-lab/data/pequeno/events.jsonl
+430424	aws-lab/data/pequeno/events.parquet
+314851	aws-lab/data/pequeno/features.parquet
+139429	aws-lab/data/pequeno/products.json
+18452	aws-lab/data/pequeno/products.parquet
+593661	aws-lab/data/pequeno/reviews.jsonl
+20995	aws-lab/data/pequeno/titles.txt
+  20000 aws-lab/data/pequeno/events.jsonl
+   5000 aws-lab/data/pequeno/reviews.jsonl
+   1000 aws-lab/data/pequeno/titles.txt
+  26000 total
+## aws-lab/data/pequeno
+arquivo events.jsonl: 2583440 bytes (2.46 MiB)
+arquivo events.parquet: 430424 bytes (0.41 MiB)
+arquivo features.parquet: 314851 bytes (0.30 MiB)
+arquivo products.json: 139429 bytes (0.13 MiB)
+arquivo products.parquet: 18452 bytes (0.02 MiB)
+arquivo reviews.jsonl: 593661 bytes (0.57 MiB)
+arquivo titles.txt: 20995 bytes (0.02 MiB)
+total_bytes: 4101252 (3.91 MiB)
+eventos: 20000
+eventos_por_tipo: add_to_cart=5899 (29.49%), purchase=1987 (9.93%), view=12114 (60.57%)
+usuarios_distintos: 50
+produtos_distintos_nos_eventos: 1000
+ts_min: 1704067200  ts_max: 1705267140  intervalo_horas: 333.32  eventos_por_segundo: 0.0167
+produtos: 1000
+reviews: 5000
+titulos: 1000
+bytes_por_evento_jsonl: 129.17
+razao_parquet_sobre_jsonl: 0.1666
+HDFS events.jsonl: tamanho=2583440 B; blocos_128MiB=1 (ceil(2583440/134217728)); ultimo_bloco=2583440 B (2.46 MiB); replicas_de_bloco=3; espaco_bruto=7750320 B (7.39 MiB = 0.007 GiB)

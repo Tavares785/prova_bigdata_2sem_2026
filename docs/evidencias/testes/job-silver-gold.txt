@@ -1,0 +1,9 @@
+EV-TST-14 - Testes de cada regra da silver e da gold com dados sinteticos
+Comando: python -m pytest -q -p no:cacheprovider tests/test_etl_job.py
+Data/hora: 2026-12-07T18:12:04-03:00
+Diretorio: /app (imagem mercadofacil:fase4, --network none, 8 vCPU, VM Docker de 3,96 GB, ETL_DRIVER_MEMORY=2g)
+Resultado: APROVADO (5 testes)
+======================================================================
+.....                                                                    [100%]
+5 passed in 24.34s
+exit=0

@@ -1,0 +1,21 @@
+EV-TST-08 - Estagio dw
+Comando: docker run --rm --network none ... mercadofacil:fase4 bash /ev/evall.sh (pytest tests/test_dw.py; ./run.sh dw ...)
+Data/hora: 2026-12-07T17:30:38-03:00
+Diretorio: /app (imagem mercadofacil:fase4, --network none, Python 3.10, JDK 17; codigo copiado na imagem, sem mount)
+Resultado: APROVADO (5 testes passaram; run.sh saiu com 0)
+======================================================================
+### pytest tests/test_dw.py
+.....                                                                    [100%]
+5 passed in 11.92s
+exit=0
+
+### execucao pelo run.sh
+$ ./run.sh dw --input /out/saidas/revenue_by_category.csv --output /out/saidas/top_categories.csv
+exit=0
+
+### saida top_categories.csv
+category,revenue,rank
+livros,885.52,1
+eletronicos,679.58,2
+moda,251.16,3
+

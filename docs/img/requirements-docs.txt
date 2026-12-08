@@ -1,0 +1,3 @@
+# Dependencias APENAS para gerar figuras da documentacao (nao fazem parte da imagem de correcao).
+# Instalar com: pip install -r docs/img/requirements-docs.txt -c requirements.txt
+matplotlib==3.8.4

@@ -1,0 +1,22 @@
+EV-TST-03 - Estagio nosql
+Comando: docker run --rm --network none ... mercadofacil:fase4 bash /ev/evall.sh (pytest tests/test_nosql.py; ./run.sh nosql ...)
+Data/hora: 2026-12-07T17:30:38-03:00
+Diretorio: /app (imagem mercadofacil:fase4, --network none, Python 3.10, JDK 17; codigo copiado na imagem, sem mount)
+Resultado: APROVADO (8 testes passaram; run.sh saiu com 0)
+======================================================================
+### pytest tests/test_nosql.py
+........                                                                 [100%]
+8 passed in 1.51s
+exit=0
+
+### execucao pelo run.sh
+$ ./run.sh nosql --input /app/data/amostra/products.json --output /out/saidas/catalog_query.json
+exit=0
+
+### saida catalog_query.json
+{
+  "eletronicos": 4,
+  "livros": 3,
+  "moda": 3
+}
+

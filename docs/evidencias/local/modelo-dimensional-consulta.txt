@@ -1,0 +1,40 @@
+LOG complementar - DDL e consulta de docs/modelo-dimensional.sql executados (SQLite 3)
+Comando: python scripts/validar_modelo_dimensional.py <base>
+Data/hora: 2026-12-07T17:47:21-03:00
+Diretorio: /app (imagem mercadofacil:fase4, --network none)
+Resultado: OK (receita da consulta igual ao calculo independente nas duas bases)
+======================================================================
+$ python scripts/validar_modelo_dimensional.py data/amostra
+dim_tempo: 1 linhas
+dim_produto: 10 linhas
+dim_usuario: 39 linhas
+dim_tipo_evento: 3 linhas
+fato_evento: 60 linhas
+fato_review: 15 linhas
+
+categoria | views | carrinhos | compras | conversao_pct | receita | receita_por_view
+livros | 16 | 7 | 2 | 12.5 | 885.52 | 55.35
+eletronicos | 16 | 4 | 2 | 12.5 | 679.58 | 42.47
+moda | 8 | 3 | 2 | 25.0 | 251.16 | 31.4
+
+receita_igual_ao_calculo_independente: True  {'eletronicos': '679.58', 'livros': '885.52', 'moda': '251.16'}
+exit=0
+
+$ python scripts/validar_modelo_dimensional.py aws-lab/data/pequeno
+dim_tempo: 334 linhas
+dim_produto: 1000 linhas
+dim_usuario: 50 linhas
+dim_tipo_evento: 3 linhas
+fato_evento: 20000 linhas
+fato_review: 5000 linhas
+
+categoria | views | carrinhos | compras | conversao_pct | receita | receita_por_view
+moda | 2434 | 1194 | 435 | 17.87 | 107189.71 | 44.04
+livros | 2428 | 1112 | 396 | 16.31 | 99081.99 | 40.81
+esporte | 2388 | 1192 | 391 | 16.37 | 95531.1 | 40.0
+eletronicos | 2431 | 1195 | 384 | 15.8 | 92897.71 | 38.21
+casa | 2433 | 1206 | 381 | 15.66 | 91298.55 | 37.53
+
+receita_igual_ao_calculo_independente: True  {'casa': '91298.55', 'eletronicos': '92897.71', 'esporte': '95531.10', 'livros': '99081.99', 'moda': '107189.71'}
+exit=0
+

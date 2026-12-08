@@ -1,0 +1,30 @@
+EV-LOC-07 - Varredura de seguranca (segredos, tfvars, estado, plano) e hashes da amostra (tarefa 7.4)
+Comando: python scripts/varredura_seguranca.py
+Data/hora: 2026-12-07T18:22:50-03:00
+Diretorio: c:\prova-gustavo-2sem (host)
+Resultado: exit=0
+Nota: a 1a execucao achou aws-lab/infra/tfplan NAO ignorado pelo git (o .gitignore so cobria *.tfplan); a regra 'tfplan' foi acrescentada em aws-lab/.gitignore antes desta execucao.
+======================================================================
+## 1. padroes de segredo em arquivos versionaveis
+arquivos_de_texto_verificados: 158; achados: 0
+
+## 2. arquivos sensiveis ignorados pelo git
+aws-lab/infra/terraform.tfvars: existe=True ignorado_pelo_git=True -> OK
+aws-lab/infra/terraform.tfstate: existe=True ignorado_pelo_git=True -> OK
+aws-lab/infra/tfplan: existe=True ignorado_pelo_git=True -> OK
+aws-lab/infra/.terraform: existe=True ignorado_pelo_git=True -> OK
+aws-lab/data: existe=True ignorado_pelo_git=True -> OK
+dockerignore exclui tfvars/tfstate/tfplan/.venv: True
+
+## 3. hashes da amostra, do gerador e do requirements (tarefa 7.4)
+data/amostra/events.jsonl: F1A4B762BD794C2FF6CD3613A235F679E9D449C88EF6FCB022B685418C36A25A IGUAL a linha de base
+data/amostra/events.parquet: F68384D0D426F17F64162546E10849723987A54BB15ED1FF9C565D443CDF0900 IGUAL a linha de base
+data/amostra/features.parquet: 92450A1BE534DFE164C12D03460D1C9E47580BAE690B54EBE4D8878B6CAB9D26 IGUAL a linha de base
+data/amostra/products.json: B8A97A04AAE4511619DFF280F5643408EDB483579F775C9F33AF4E46031F3BEF IGUAL a linha de base
+data/amostra/products.parquet: A7603C76C67A627D95C0716F516E725F4973AEEEA4CA1225421D13B1D0FF3BD8 IGUAL a linha de base
+data/amostra/reviews.jsonl: B9F86DD5C2DCDA502D2A5723EB66166825865C27CD628217AE8E0A04781ACFA5 IGUAL a linha de base
+data/amostra/titles.txt: 3996B1DDD1415144A35EDB2DE9B352551673F750F144D05F51374E24ECF69F11 IGUAL a linha de base
+gerar_dados.py: F2C025DE6E65A328B943A00CF0B8B9DF0A2404DC2C250130E378D4B56247CF9A IGUAL a linha de base
+requirements.txt: F1D15E4909EDE9CC7ABE1F689E4FE82AF9C9915FEBC785461A754004E843584A IGUAL a linha de base
+
+resultado: achados=0 falhas_gitignore=0 hashes_diferentes=0

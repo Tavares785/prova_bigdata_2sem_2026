@@ -1,0 +1,33 @@
+EV-TST-07 - Estagio nlp
+Comando: docker run --rm --network none ... mercadofacil:fase4 bash /ev/evall.sh (pytest tests/test_nlp.py; ./run.sh nlp ...)
+Data/hora: 2026-12-07T17:30:38-03:00
+Diretorio: /app (imagem mercadofacil:fase4, --network none, Python 3.10, JDK 17; codigo copiado na imagem, sem mount)
+Resultado: APROVADO (6 testes passaram; run.sh saiu com 0)
+======================================================================
+### pytest tests/test_nlp.py
+......                                                                   [100%]
+6 passed in 1.32s
+exit=0
+
+### execucao pelo run.sh
+$ ./run.sh nlp --input /app/data/amostra/reviews.jsonl --output /out/saidas/sentiment.csv
+exit=0
+
+### saida sentiment.csv
+review_id,tokens,sentiment
+rev-000000000000,6,neg
+rev-000000000001,6,neu
+rev-000000000002,5,pos
+rev-000000000003,5,neg
+rev-000000000004,6,neg
+rev-000000000005,6,neg
+rev-000000000006,6,neu
+rev-000000000007,5,neg
+rev-000000000008,5,neg
+rev-000000000009,5,neg
+rev-000000000010,6,neu
+rev-000000000011,5,neg
+rev-000000000012,5,neg
+rev-000000000013,5,neg
+rev-000000000014,5,pos
+

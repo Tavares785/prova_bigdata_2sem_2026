@@ -1,0 +1,49 @@
+EV-LOC-04 - Metricas de Big Data e conta HDFS
+Comando: python scripts/metricas_fundamentos.py data/amostra aws-lab/data/escala
+Data/hora: 2026-12-07T17:44:01-03:00
+Diretorio: /app (imagem mercadofacil:fase4, --network none)
+Resultado: OK (numeros usados em docs/fundamentos.md)
+======================================================================
+## data/amostra
+arquivo .gitkeep: 0 bytes (0.00 MiB)
+arquivo events.jsonl: 7790 bytes (0.01 MiB)
+arquivo events.parquet: 5798 bytes (0.01 MiB)
+arquivo features.parquet: 6009 bytes (0.01 MiB)
+arquivo products.json: 1488 bytes (0.00 MiB)
+arquivo products.parquet: 4068 bytes (0.00 MiB)
+arquivo reviews.jsonl: 1787 bytes (0.00 MiB)
+arquivo titles.txt: 225 bytes (0.00 MiB)
+total_bytes: 27165 (0.03 MiB)
+eventos: 60
+eventos_por_tipo: add_to_cart=14 (23.33%), purchase=6 (10.00%), view=40 (66.67%)
+usuarios_distintos: 39
+produtos_distintos_nos_eventos: 10
+ts_min: 1704067200  ts_max: 1704070740  intervalo_horas: 0.98  eventos_por_segundo: 0.0167
+produtos: 10
+reviews: 15
+titulos: 10
+bytes_por_evento_jsonl: 129.83
+razao_parquet_sobre_jsonl: 0.7443
+HDFS events.jsonl: tamanho=7790 B; blocos_128MiB=1 (ceil(7790/134217728)); ultimo_bloco=7790 B (0.01 MiB); replicas_de_bloco=3; espaco_bruto=23370 B (0.02 MiB = 0.000 GiB)
+
+## aws-lab/data/escala
+arquivo events.jsonl: 653947457 bytes (623.65 MiB)
+arquivo events.parquet: 88883519 bytes (84.77 MiB)
+arquivo features.parquet: 48040028 bytes (45.81 MiB)
+arquivo products.json: 35255819 bytes (33.62 MiB)
+arquivo products.parquet: 2458079 bytes (2.34 MiB)
+arquivo reviews.jsonl: 150439717 bytes (143.47 MiB)
+arquivo titles.txt: 5231908 bytes (4.99 MiB)
+total_bytes: 984256527 (938.66 MiB)
+eventos: 5000000
+eventos_por_tipo: add_to_cart=1497651 (29.95%), purchase=500338 (10.01%), view=3002011 (60.04%)
+usuarios_distintos: 50
+produtos_distintos_nos_eventos: 250000
+ts_min: 1704067200  ts_max: 2004067140  intervalo_horas: 83333.32  eventos_por_segundo: 0.0167
+produtos: 250000
+reviews: 1250000
+titulos: 250000
+bytes_por_evento_jsonl: 130.79
+razao_parquet_sobre_jsonl: 0.1359
+HDFS events.jsonl: tamanho=653947457 B; blocos_128MiB=5 (ceil(653947457/134217728)); ultimo_bloco=117076545 B (111.65 MiB); replicas_de_bloco=15; espaco_bruto=1961842371 B (1870.96 MiB = 1.827 GiB)
+

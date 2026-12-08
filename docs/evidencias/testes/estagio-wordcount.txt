@@ -1,0 +1,52 @@
+EV-TST-01 - Estagio wordcount (tarefa 4.1)
+Comando: docker run --rm --network none -v <tmp>:/ev:ro -w /app mercadofacil:fase4 bash /ev/ev.sh
+  (ev.sh: pytest tests/test_wordcount.py tests/test_wordcount_cli.py; ./run.sh wordcount --input /app/data/amostra/titles.txt --output /tmp/saida/wordcount.csv; comparacao com collections.Counter)
+Data/hora: 2026-12-05T17:14:17-03:00
+Diretorio: /app (imagem mercadofacil:fase4, sem rede, Python 3.10, JDK 17)
+Resultado: APROVADO (65 testes passaram; run.sh saiu com 0; saida identica ao Counter)
+======================================================================
+### 1. pytest dos testes do estagio
+.................................................................        [100%]
+65 passed in 5.49s
+pytest_exit=0
+
+### 2. entrada (data/amostra/titles.txt, bytes)
+225 data/amostra/titles.txt
+0000000   m   e   g   a       t   e   n   i   s       a   c   m   e  \r
+0000020  \n   p   r   e   m   i   u   m       l   i   v   r   o       a
+0000040   c   m   e  \r  \n   s   u   p   e   r       t   e   n   i   s
+
+### 3. ./run.sh wordcount
+run_exit=0
+
+### 4. conteudo de wordcount.csv
+word,count
+premium,4
+umbrella,4
+camiseta,3
+livro,3
+tenis,3
+ultra,3
+acme,2
+globex,2
+basico,1
+initech,1
+mega,1
+monitor,1
+soylent,1
+super,1
+
+### 5. comparacao independente (collections.Counter) e formato
+bytes_iguais_ao_counter: True
+sem_BOM: True
+sem_CR: True
+termina_com_LF: True
+cabecalho: word,count
+linhas_de_dados: 14 palavras_distintas_counter: 14
+contagens_inteiras: True
+soma_contagens: 30 total_tokens: 30
+ordem_count_desc_word_asc: True
+4d322484138ec02dc7a3b445375fed0837a52a4934d3b5d4dc805a0ba094bb51  /tmp/saida/wordcount.csv
+
+### 6. rede
+rede: sem acesso ( OSError )

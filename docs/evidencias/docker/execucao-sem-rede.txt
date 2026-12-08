@@ -1,0 +1,46 @@
+EV-DOC-03 - docker build limpo (--no-cache) e execucao sem rede
+Comando: docker build --no-cache -t mercadofacil:final . ; docker run --rm --network none -v <tmp>:/ev:ro -v <tmp>/out:/out -w /app mercadofacil:final bash /ev/final.sh
+Data/hora: 2026-12-07T18:33:39-03:00
+Diretorio: /app dentro da imagem (codigo copiado pelo Dockerfile; sem mount do projeto); estagios chamados a partir de /tmp
+Resultado: APROVADO (build concluido; Python 3.10.22, OpenJDK/javac 17.0.21.1, pip check sem problemas, sem rede, 0 variaveis AWS; pytest e estagios na secao EV-TST-12)
+======================================================================
+### docker build --no-cache (inicio e fim)
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.43kB 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/python:3.10-slim-bookworm
+#2 DONE 0.2s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 258B done
+#3 DONE 0.0s
+[... linhas intermediarias do pip omitidas ...]
+#12 exporting to image
+#12 exporting layers
+#12 exporting layers 54.5s done
+#12 exporting manifest sha256:a0397d22993e3cbf838aa5807d6434558674c15844f4b4af8272666243022d65 0.1s done
+#12 exporting config sha256:00f93b4c954d81b1a29f4898ce6bfe203d8fdc0734e2e0d03f784abfe8b5e267 0.1s done
+#12 exporting attestation manifest sha256:e5dd4a46fea0ab294f0196c242b7f195b6a7a34f8f6aaad161d20c13990796a8
+#12 exporting attestation manifest sha256:e5dd4a46fea0ab294f0196c242b7f195b6a7a34f8f6aaad161d20c13990796a8 0.2s done
+#12 exporting manifest list sha256:816343a563f08fc8c78746ef5a5e7b7a73a7ddbd6677fa2fee19e74461618e4f
+#12 exporting manifest list sha256:816343a563f08fc8c78746ef5a5e7b7a73a7ddbd6677fa2fee19e74461618e4f 0.2s done
+#12 naming to docker.io/library/mercadofacil:final 0.0s done
+#12 unpacking to docker.io/library/mercadofacil:final
+
+
+### ambiente no container (--network none)
+@@@ SECAO ambiente
+$ cat /etc/debian_version; python --version; java -version; javac -version; echo $JAVA_HOME; pip check
+12.15
+Python 3.10.22
+openjdk version "17.0.21.1" 2026-11-17
+javac 17.0.21.1
+JAVA_HOME=/usr/local/java17
+No broken requirements found.
+pyspark 3.5.1 pandas 2.2.2 pyarrow 15.0.2 sklearn 1.4.2 numpy 1.26.4 pytest 8.2.2 hypothesis 6.168.0
+rede: sem acesso ( OSError )
+credenciais AWS no ambiente: 0
+

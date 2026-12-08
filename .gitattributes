@@ -1,0 +1,16 @@
+# Fim de linha: o gerador grava LF (newline="\n"); a correção usa os bytes originais (LF).
+# Neste clone Windows os arquivos de texto estão com CRLF (autocrlf). Normalizar para LF no repositório.
+* text=auto
+*.sh text eol=lf
+*.py text eol=lf
+*.tf text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.jsonl text eol=lf
+*.txt text eol=lf
+*.csv text eol=lf
+data/amostra/*.jsonl text eol=lf
+data/amostra/*.json text eol=lf
+data/amostra/*.txt text eol=lf
+*.parquet binary
+*.png binary

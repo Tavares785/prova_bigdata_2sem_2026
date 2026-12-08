@@ -1,0 +1,24 @@
+EV-TST-13 - Requisicoes e respostas reais da API
+Comando: docker run --rm --network none ... mercadofacil:fase4 bash /ev/evall.sh (api_demo.py)
+Data/hora: 2026-12-07T17:30:38-03:00
+Diretorio: /app (imagem mercadofacil:fase4, --network none, Python 3.10, JDK 17; codigo copiado na imagem, sem mount)
+Resultado: APROVADO (respostas abaixo geradas contra o processo real)
+======================================================================
+$ ./run.sh api --input /out/saidas --port 8765   (pronta em 0.41 s)
+GET /health -> 200 application/json; charset=utf-8
+{"status": "ok"}
+GET /receita-por-categoria -> 200 application/json; charset=utf-8
+[{"category": "eletronicos", "revenue": "679.58"}, {"category": "livros", "revenue": "885.52"}, {"category": "moda", "revenue": "251.16"}]
+GET /receita-por-categoria/moda -> 200 application/json; charset=utf-8
+{"category": "moda", "revenue": "251.16"}
+GET /receita-por-categoria/inexistente -> 404 application/json; charset=utf-8
+{"erro": "categoria nao encontrada: inexistente"}
+GET /top-categorias -> 200 application/json; charset=utf-8
+[{"category": "livros", "pct_share": "48.76", "rank": 1, "revenue": "885.52"}, {"category": "eletronicos", "pct_share": "37.42", "rank": 2, "revenue": "679.58"}, {"category": "moda", "pct_share": "13.83", "rank": 3, "revenue": "251.16"}]
+GET /resumo -> 200 application/json; charset=utf-8
+{"categorias_ranqueadas": ["livros", "eletronicos", "moda"], "event_counts": {"add_to_cart": 14, "purchase": 6, "view": 40}, "ml_accuracy": 0.9444, "products_por_categoria": {"eletronicos": 4, "livros": 3, "moda": 3}, "sentiment_counts": {"neg": 10, "neu": 3, "pos": 2}, "top_category": "livros", "usuarios_com_receita": 6}
+GET /nada -> 404 application/json; charset=utf-8
+{"erro": "caminho nao encontrado: /nada"}
+POST /health -> 405 application/json; charset=utf-8
+{"erro": "metodo nao permitido: POST"}
+api encerrada, exit=-15
