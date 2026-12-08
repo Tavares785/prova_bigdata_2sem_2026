@@ -1,7 +1,5 @@
 # Resumo do uso de IA
 
-Resumo de `docs/USO_DE_IA.md`. O relatório completo, com data, pergunta literal, o que foi aproveitado e descartado e a validação de cada uso, continua em `docs/USO_DE_IA.md`. Os históricos das conversas estão em `docs/ia/` (`ia-01` a `ia-06`).
-
 **Ferramenta:** Kiro IDE (modelo "Auto").
 
 ## O que a IA me orientou a fazer (eu executei)
