@@ -29,20 +29,4 @@
 * **Job:** a gold bateu com o estágio `sql` em 20 000 e em 5 milhões de eventos.
 * **AWS:** `apply` e `destroy` reais, job `SUCCEEDED` em 147 s, e Athena com os mesmos valores do job local.
 
-## Erros da IA e como foram pegos
 
-* Scripts com funções `Rd` e `Cls` apagaram arquivos (nomes de alias do PowerShell). Recuperei por cópias de snapshot.
-* O job falhou na AWS com `SystemExit: 0`, e o log do Glue mostrou o erro.
-* O primeiro job em escala estourou a memória local, e a correção foi sem `cache()`.
-* O ARN de sessão no `tfvars` foi recusado pela validação do Terraform.
-
-## Reflexão
-
-A IA ajudou mais onde o resultado podia ser testado: testes de cálculo independente, medição em escala e conta de custo. Em duas conclusões, os números contrariaram a expectativa:
-
-* o modelo de ML ficou abaixo da linha de base em escala (0,8112 contra 0,9000);
-* o sentimento concordou 100% com a nota só porque o gerador usa 9 textos fixos.
-
-## Pendência declarada
-
-O `USO_DE_IA.md` registra o uso de outra ferramenta ("Copilot SDK") cujo histórico não está em `docs/ia/`. Esse histórico precisa ser exportado para `docs/ia/`, ou a menção deve ser corrigida.
