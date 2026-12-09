@@ -77,3 +77,9 @@ Uma entrada para cada decisão abaixo, com os mesmos campos:
 - Escolha das tabelas gold
 - Tipo e número de workers do job
 - Organização física dos dados comparada no Athena
+
+## API
+Foi usado `http.server` com `ThreadingHTTPServer` (biblioteca padrão): é um serviço HTTP real, em processo próprio, que atende requisições concorrentes, sem dependências extras nem rede.
+
+## Ambiente
+Dockerfile com python:3.10-slim e JDK 17, instalando as dependências pinadas de requirements.txt. O build precisa de acesso ao pip e ao apt, ou de camadas em cache.
