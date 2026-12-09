@@ -30,3 +30,8 @@ credentials
 *.key
 
 .DS_Store
+
+
+# Arquivos temporários e backups
+aws-lab/infra/tfplan
+docs/DECISOES.md.bak-stream-20261205-174627
