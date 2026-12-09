@@ -1,0 +1,12 @@
+# Copie para terraform.tfvars (que NÃO é versionado) e preencha.
+# O número da conta aparece em "AWS Details" do Learner Lab ou em
+#   aws sts get-caller-identity --query Account --output text
+
+lab_role_arn = "arn:aws:iam::123456789012:role/LabRole"
+
+# Nome globalmente único: inclua algo seu (RA, iniciais) e um sufixo.
+nome_bucket = "mercadofacil-seura-2026"
+
+# Opcionais (já têm padrão em variables.tf):
+# glue_tipo_worker    = "G.1X"
+# glue_numero_workers = 2

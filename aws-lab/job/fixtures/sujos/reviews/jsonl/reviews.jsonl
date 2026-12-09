@@ -1,0 +1,10 @@
+{"review_id": "rev-1", "product_id": 2000, "rating": 5, "text": "produto excelente adorei recomendo muito"}
+{"review_id": "rev-2", "product_id": 2001, "rating": 1, "text": "pessimo quebrou rapido nao recomendo"}
+{"review_id": "rev-3", "product_id": 2000, "rating": 7, "text": "nota acima de 5"}
+{"review_id": "rev-4", "product_id": 2000, "rating": 4.5, "text": "nota fracionada"}
+{"review_id": "rev-5", "product_id": 2000, "rating": "cinco", "text": "nota em texto"}
+{"review_id": "rev-6", "product_id": 9999, "rating": 3, "text": "produto inexistente"}
+{"review_id": "rev-1", "product_id": 2000, "rating": 5, "text": "produto excelente adorei recomendo muito"}
+{"review_id": "rev-8", "product_id": 2000, "rating": 
+{"review_id": "rev-9", "product_id": 2000, "rating": null, "text": "sem nota"}
+{"review_id": "rev-10", "product_id": 2002, "rating": 3, "text": null}

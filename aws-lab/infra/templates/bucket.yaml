@@ -1,0 +1,43 @@
+# Template CloudFormation do bucket do pipeline.
+# Por que CloudFormation: o recurso aws_s3_bucket do provider Terraform lê
+# configurações (como GetBucketAccelerateConfiguration) que a SCP do Learner
+# Lab nega. O CloudFormation cria o bucket só com as chamadas necessárias.
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Bucket privado do pipeline MercadoFacil (raw, silver, gold, quarentena).
+
+Parameters:
+  NomeBucket:
+    Type: String
+    Description: Nome globalmente único do bucket.
+
+Resources:
+  BucketDados:
+    Type: AWS::S3::Bucket
+    # Delete: o bucket sai junto com o stack. O esvaziamento é feito antes
+    # pelo Terraform (terraform_data.esvaziar_bucket), porque o
+    # CloudFormation não apaga bucket com objetos.
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
+    Properties:
+      BucketName: !Ref NomeBucket
+      # Privado: bloqueia ACLs e políticas públicas.
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      # Sem ACLs: o dono do bucket é dono de todos os objetos.
+      OwnershipControls:
+        Rules:
+          - ObjectOwnership: BucketOwnerEnforced
+      # Criptografia em repouso com chave gerida pelo S3 (sem custo de KMS).
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+
+Outputs:
+  NomeBucket:
+    Value: !Ref BucketDados
+  ArnBucket:
+    Value: !GetAtt BucketDados.Arn

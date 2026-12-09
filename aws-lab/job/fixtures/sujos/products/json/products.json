@@ -1,0 +1,11 @@
+[
+  {"product_id": 2000, "category": "eletronicos", "brand": "acme", "price": 100.0, "title": "super fone acme"},
+  {"product_id": 2001, "category": "livros", "brand": "globex", "price": 50.0, "title": "mega livro globex"},
+  {"product_id": 2002, "category": "casa", "brand": "initech", "price": 80.0, "title": "ultra panela initech"},
+  {"product_id": 2003, "category": "moda", "brand": "soylent", "price": 30.0, "title": "basico camiseta soylent"},
+  {"product_id": 2001, "category": "livros", "brand": "globex", "price": 999.0, "title": "copia com preco diferente"},
+  {"product_id": 2004, "category": null, "brand": "acme", "price": 20.0, "title": "sem categoria"},
+  {"product_id": 2005, "category": "casa", "brand": "acme", "price": -10.0, "title": "preco negativo"},
+  {"product_id": "abc", "category": "casa", "brand": "acme", "price": 20.0, "title": "id nao numerico"},
+  {"product_id": 2006, "category": "casa", "brand": "acme", "price": "trinta", "title": "preco em texto"}
+]
