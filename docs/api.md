@@ -28,8 +28,8 @@ docker run --rm -p 8000:8000 -v /tmp/api_dados:/dados mercadofacil \
   ./run.sh api --input /dados        # acessível em http://localhost:8000
 ```
 
-O servidor escuta em `0.0.0.0` e fica pronto em menos de 1 s (o limite do
-contrato é 30 s). Se faltar algum dos quatro arquivos, ou se o diretório não
+O servidor escuta em `0.0.0.0` e ficou pronto em **0,13 s** na medição de
+`docs/scripts/exemplos_api.sh` (o limite do contrato é 30 s). Se faltar algum dos quatro arquivos, ou se o diretório não
 existir, o processo termina com código diferente de 0 e a mensagem no stderr.
 
 ## Contrato
@@ -62,32 +62,66 @@ Formatos:
 | Método diferente de GET em rota existente (POST, PUT, DELETE, PATCH, HEAD...) | 405 | `{"erro": "método <M> não permitido; use GET"}` + cabeçalho `Allow: GET` |
 | Requisição HTTP malformada | 400 | `{"erro": "..."}` |
 
-## Exemplos (amostra, seed 42)
+## Exemplos reais (amostra, seed 42)
 
-```bash
-$ curl -s localhost:8000/health
+Gerados por `bash docs/scripts/exemplos_api.sh`, que roda o `pipeline` sobre
+`data/amostra/` guardando os intermediários, sobe a API e faz as chamadas
+abaixo. A saída completa fica em `docs/dados/api_exemplos.txt`. De cada resposta
+aparecem só a linha de status, `Content-Type`, `Allow` (quando existe) e o
+corpo.
+
+```text
+$ curl -s -i localhost:8000/health
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
 {"status": "ok"}
 
-$ curl -s localhost:8000/receita-por-categoria
+$ curl -s -i localhost:8000/receita-por-categoria
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
 [{"category": "eletronicos", "revenue": "679.58"}, {"category": "livros", "revenue": "885.52"}, {"category": "moda", "revenue": "251.16"}]
 
-$ curl -s localhost:8000/receita-por-categoria/livros
+$ curl -s -i localhost:8000/receita-por-categoria/livros
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
 {"category": "livros", "revenue": "885.52"}
 
-$ curl -s -w ' %{http_code}\n' localhost:8000/receita-por-categoria/xyz
-{"erro": "categoria não encontrada: xyz"} 404
+$ curl -s -i localhost:8000/receita-por-categoria/xyz
+HTTP/1.1 404 Not Found
+Content-Type: application/json; charset=utf-8
+{"erro": "categoria não encontrada: xyz"}
 
-$ curl -s localhost:8000/top-categorias
+$ curl -s -i localhost:8000/top-categorias
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
 [{"category": "livros", "pct_share": "48.76", "rank": 1, "revenue": "885.52"}, {"category": "eletronicos", "pct_share": "37.42", "rank": 2, "revenue": "679.58"}, {"category": "moda", "pct_share": "13.83", "rank": 3, "revenue": "251.16"}]
 
-$ curl -s localhost:8000/resumo
+$ curl -s -i localhost:8000/resumo
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
 {"categorias_ranqueadas": ["livros", "eletronicos", "moda"], "event_counts": {"add_to_cart": 14, "purchase": 6, "view": 40}, "ml_accuracy": 0.9444, "products_por_categoria": {"eletronicos": 4, "livros": 3, "moda": 3}, "sentiment_counts": {"neg": 10, "neu": 3, "pos": 2}, "top_category": "livros", "usuarios_com_receita": 6}
 
-$ curl -s -w ' %{http_code}\n' -X POST localhost:8000/resumo
-{"erro": "método POST não permitido; use GET"} 405
+$ curl -s -i -X POST localhost:8000/resumo
+HTTP/1.1 405 Method Not Allowed
+Content-Type: application/json; charset=utf-8
+Allow: GET
+{"erro": "método POST não permitido; use GET"}
 
-$ curl -s -w ' %{http_code}\n' localhost:8000/nada
-{"erro": "caminho inexistente: /nada"} 404
+$ curl -s -i -X DELETE localhost:8000/top-categorias
+HTTP/1.1 405 Method Not Allowed
+Content-Type: application/json; charset=utf-8
+Allow: GET
+{"erro": "método DELETE não permitido; use GET"}
+
+$ curl -s -i localhost:8000/nada
+HTTP/1.1 404 Not Found
+Content-Type: application/json; charset=utf-8
+{"erro": "caminho inexistente: /nada"}
+
+$ curl -s -i localhost:8000/health/?x=1
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+{"status": "ok"}
 ```
 
 Em Python:
@@ -98,6 +132,16 @@ with urllib.request.urlopen("http://localhost:8000/top-categorias") as r:
     for linha in json.load(r):
         print(linha["rank"], linha["category"], linha["pct_share"] + "%")
 ```
+
+## Lugar na arquitetura
+
+No desenho de [`planejamento.md`](planejamento.md#5-arquitetura)
+(`docs/img/arquitetura.png`), a API fica na camada de **consumo**: recebe os
+4 arquivos de saída do processamento local e atende clientes HTTP (curl,
+painel, scripts). Ela não fala com a AWS nem com o Spark e não escreve nada,
+então pode ser reiniciada ou replicada sem reprocessar os dados. Em produção,
+a mesma interface poderia ler a gold pelo Athena em vez de arquivos locais
+(`DECISOES.md`, seção api).
 
 ## Concorrência e implementação
 
