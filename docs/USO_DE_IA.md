@@ -1,32 +1,62 @@
-# Resumo do uso de IA
+# Relatório de uso de IA
 
-**Ferramenta:** Kiro IDE (modelo "Auto").
+**Ferramenta:** Kiro IDE (agente Kiro), com o modelo em "Auto" (seleção dinâmica no servidor; o nome do modelo de cada resposta não é exibido).
 
-## O que a IA me orientou a fazer (eu executei)
+## Registros das conversas
 
-* **Sessão do Learner Lab:** configurar as credenciais pelo Bloco de Notas, num arquivo fora do projeto, e rodar `aws sts get-caller-identity`, `terraform plan`, `apply` e `destroy`.
-* **Corrigir o `terraform.tfvars`:** trocar o ARN de sessão (`assumed-role/voclabs`) pelo ARN da role (`role/LabRole`).
-* **Rodar o job no Glue:** primeiro com 20 000 eventos e depois com os 5 milhões, acompanhando o estado até `SUCCEEDED`.
-* **Athena:** criar as duas tabelas (JSON e Parquet particionado) e rodar a mesma consulta nas duas.
-* **Prints:** refazer os que estavam sem data, sem comando ou com o número da conta visível.
-* **Entrega:** criar o remoto do professor, a branch a partir da `master` dele e a PR só com `entrega/4025109.md`.
+Os registros das conversas ficam em `docs/ia/`, em Markdown. As capturas de tela foram substituídas pelo histórico em Markdown por autorização do professor, informada pela autora. A exceção vale **somente** para os registros de IA (EV-IA-01 a 06).
 
-## O que a IA implementou
+| Arquivo | Período | Estado |
+|---|---|---|
+| `docs/ia/ia-01-fases-1-2.md` | Fases 1 e 2 (diagnóstico, Spec, planejamento) | Conferido pela autora (EV-IA-01) |
+| `docs/ia/ia-02-fase-3-registro.md` | Fase 3 (ambiente) | Conferido pela autora (EV-IA-02) |
+| `docs/ia/ia-03-fase-4.md` | Fase 4 (estágios) | Registro organizado com orientação da IA em 2026-12-07; **aguarda conferência da autora** (40 481 B; SHA-256 `808247617CB7CD8E54016BF047AFF52A160517DBFB9991297E75F8988FA37656`) |
+| `docs/ia/ia-04-fase-5.md` | Fases 5 e 6A (documentação e nuvem local) | Registro organizado com orientação da IA em 2026-12-07; **aguarda conferência da autora** (33 131 B; SHA-256 `D4D006120E4788A7EE79A65C89DA18E0F522E241ED1EE104FF0458ABDAA9070A`) |
+| `docs/ia/ia-05-fase-6.md` | Fechamento da Fase 6 e conferência | Registro organizado com orientação da IA em 2026-12-07; **aguarda conferência da autora** (12 894 B; SHA-256 `B65B3F190F57443B8D2C1CF8B53EFC91290D0205FF1C7F70E2B8BBC5B9A19476`) |
+| `docs/ia/ia-06-fase-7-e-aws.md` | Fase 7 e sessão AWS | Registro organizado com orientação da IA em 2026-12-07; **aguarda conferência da autora** (68 104 B; SHA-256 `C84D01EAF7A5186ACC5BEC3EBA564AEB3772FD26C2BBDEB0AEEFABBACF5DB043`) |
 
-* Os 11 estágios do `run.sh`, o Dockerfile e os testes.
-* O job ETL (8 regras de rejeição, silver, quarentena e 3 tabelas gold), o Terraform e os scripts da AWS.
-* Os documentos: fundamentos, modelo dimensional, visualização, análise, API, decisões e planejamento. Também fez a conta de custo com os preços da AWS.
+## Lacunas declaradas
 
-## O que aproveitei e o que descartei
+* **Outra ferramenta de IA.** Uma versão anterior deste relatório, escrita fora do Kiro e datada de 2026-12-07, registrava o uso de "Copilot SDK" para "inventariar o estado do projeto e implementar os componentes ainda ausentes" (pergunta: "analise o arquivo @README.md e com base nele analise oq ja foi feito e conclua a atividade"). Essa interação teria orientado a autora na análise do estado do projeto e na identificação dos componentes pendentes. O uso é coerente com os arquivos que aparecem no projeto sem registro no histórico do Kiro (testes `test_stream_cli.py`, `test_nosql_cli.py` e `test_stages_extra.py`, além de documentos curtos). **O histórico dessa conversa não está em `docs/ia/` e não foi reconstruído.** A autora precisa exportá-lo e guardá-lo ali, ou informar que o relatório deve ser corrigido. A versão anterior está preservada em `docs/ia/_recuperado/lote-7-2026-12-07-fases-5-6-7/docs/USO_DE_IA.md`.
+* **Mensagens do chat.** As 20 mensagens da autora entre 14:18:14 e 15:10:27 de 2026-12-05 não estão em nenhum arquivo de `docs/ia/` e não foram reconstruídas. Nas linhas da tabela abaixo, a pergunta literal aparece completa quando é curta. Quando é longa, aparecem as primeiras linhas, e o texto integral está no arquivo citado.
 
-* **Aproveitei:** a estrutura dos estágios, o job com regras por motivo e a partição mensal da silver.
-* **Descartei:** Kafka no `stream` (o conector não vem no PySpark), o recurso `aws_s3control_bucket` (é S3 on Outposts) e a partição diária (milhares de arquivos pequenos).
+## Usos relevantes
 
-## Como validei
+| Data | Etapa | Pergunta (literal) | Orientação fornecida pela IA | Aplicação pela autora | Descartado e por quê | Validação |
+|---|---|---|---|---|---|---|
+| 2026-12-05 | Fase 1: diagnóstico | "# EXECUÇÃO DA PROVA FINAL DE BIG DATA — MERCADOFACIL / Você atuará como Engenheiro de Dados Sênior, responsável por implementar a solução completa…" (`ia-01`, mensagem 1) | Orientação para leitura do README, inventário do repositório, identificação de riscos e organização da execução por fases. | Segui o plano por fases e os pontos de parada indicados. Também considerei o diagnóstico sobre `python:3.10-slim`, que utiliza Debian 13 sem `openjdk-17`. | A recomendação de Kafka para o `stream`: o conector não vem no PySpark (`Failed to find data source: kafka`) e não havia broker offline disponível. | `apt-cache policy` nas duas imagens; execução de teste de streaming no container (6 micro-batches). |
+| 2026-12-05 | Fase 1: decisões | "Diagnóstico aprovado. Podemos seguir com o planejamento, respeitando as seguintes autorizações e restrições: …" (`ia-01`, mensagem 2) | Instruções para elaboração da Spec (requisitos, design e tarefas) e investigação da implementação do bucket S3. | Segui a orientação de utilizar `terraform_data` em conjunto com AWS CLI para o bucket. | `aws_s3control_bucket`: a documentação do provider 5.31.0 indicava que o recurso era destinado ao S3 on Outposts. | Consulta à documentação do provider e execução de `terraform validate` (EV-TF-01). |
+| 2026-12-05 | Fase 2: planejamento | "Aprovo a Spec e autorizo o início da Fase 2, tarefas 2.1 a 2.5, com os seguintes ajustes e restrições: …" (`ia-01`, mensagem 3) | Orientações para estruturar `planejamento.md`, criar o diagrama `arquitetura.png` com script-fonte, iniciar `DECISOES.md` e configurar `.gitattributes`. | Apliquei as orientações, executei os procedimentos e conferi o diagrama e os arquivos gerados. | Substituí textos genéricos de justificativa por informações baseadas em fatos medidos na amostra do clone Windows. | PNG aberto e conferido (EV-OUT-03); contagem de CR por arquivo. |
+| 2026-12-05 | Fase 2: evidências | "Aprovo a Fase 2, tarefas 2.1 a 2.5. Antes de iniciar a Fase 3, quero uma atualização da Spec para incluir um controle completo de evidências…" (`ia-01`, mensagem 4) | Instruções para organizar uma matriz de 46 evidências, fichas de captura e pontos de parada. | Apliquei a estrutura sugerida e conferi o índice `docs/evidencias/README.md` em relação à matriz. | — | Índice conferido contra a matriz de evidências. |
+| 2026-12-05 | Fase 3: ambiente | "# AUTORIZAÇÃO FORMAL — FASE 3: AMBIENTE LOCAL / Autorizo o início da Fase 3…" (`ia-02`, mensagem 1) | Orientações passo a passo para configurar Dockerfile, `run.sh`, CLI, códigos de saída e testes. | Executei as instruções, configurei o ambiente e realizei os testes indicados. | A utilização somente do JRE: apesar de atender à execução do Spark, não disponibilizava o `javac` exigido pelo requisito de JDK 17. | `docker build`; 113 testes executados no container sem rede (EV-DOC-01, EV-DOC-02, EV-TST-00). |
+| 2026-12-05 | Fase 4: `wordcount` | "AUTORIZAÇÃO FASE 4 — TAREFA 4.1: WORDCOUNT" (`ia-03`, mensagem 3) | Orientações para escrever os testes primeiro, implementar as seis fases do MapReduce e utilizar `crc32` para particionamento. | Implementei a solução seguindo as instruções e executei os testes para conferir o comportamento. | A utilização de `hash()` do Python para particionamento, pois seu resultado pode mudar entre execuções devido ao `PYTHONHASHSEED`. | 65 testes; saída byte a byte igual ao resultado de `Counter` (EV-TST-01). |
+| 2026-12-07 | Fases 4 a 6A | "de acordo com o arquivo @readme.md faça uma analise do que precisa se feito e execute cada etapa para concluir a atividade" (`ia-03`, mensagem 4) | Orientações para identificar os estágios pendentes, estruturar as implementações, elaborar testes com cálculos independentes e verificar arquivos de terceiros e o histórico de Terraform. | Segui as instruções para concluir os estágios, executar os testes e conferir o estado dos arquivos e da infraestrutura. | — | Rodada final: 239 testes aprovados e 11 pulados; 10 estágios executados por `run.sh` sem rede (EV-TST-02 a 13). |
+| 2026-12-07 | Fases 5 e 6A | "pode seguir e fazer oq esta faltando para concluir a atividade" (`ia-04`, mensagem 1) | Orientações para completar a documentação com números medidos, estruturar o job ETL com 8 regras, configurar o Terraform e consultar preços oficiais da AWS. | Segui as instruções, realizei as configurações e execuções, conferi os documentos e validei os resultados obtidos. | A primeira abordagem do job em escala, que utilizava `cache()`, apresentou `OutOfMemoryError` com 1 GB de heap. A partição diária também foi reconsiderada após a medição de aproximadamente 3.472 partições de 25 KB. | 5 testes do job; execuções com 20.000 e 5.000.000 de eventos, com gold igual ao `sql` (EV-LOC-03); `fmt`/`validate` (EV-TF-01); consulta aos preços pela Price List API da AWS. |
+| 2026-12-07 | Fase 7 e AWS | "passo a passo do que precisa que eu faça" e as mensagens seguintes (`ia-05` e `ia-06`) | Instruções passo a passo para a sessão do Learner Lab, correção do `terraform.tfvars`, conferência das capturas de tela, interpretação dos planos e análise das saídas dos comandos. | Executei os comandos na AWS, apliquei as correções orientadas, enviei as saídas para análise e conferi as evidências antes de utilizá-las na documentação. | O `plan -replace` do bucket, pois o bucket ainda existia. Também descartei capturas sem data, sem tarja ou que exibiam informações da conta. | Execuções reais de `terraform plan`, `apply` e `destroy`; job com status `SUCCEEDED` em 147 segundos; Athena com resultado igual ao job local (evidências 1 a 8). |
 
-* **Testes:** 239 aprovados no container sem rede.
-* **Estágios:** os 10 estágios com saída rodaram pelo `run.sh` e bateram com um cálculo independente.
-* **Job:** a gold bateu com o estágio `sql` em 20 000 e em 5 milhões de eventos.
-* **AWS:** `apply` e `destroy` reais, job `SUCCEEDED` em 147 s, e Athena com os mesmos valores do job local.
+## O que a IA errou e como identifiquei
 
+* **Scripts PowerShell com funções `Rd` e `Cls` (2026-12-05):** a IA orientou a utilização desses nomes sem considerar que eram aliases de `Remove-Item` e `Clear-Host`, respectivamente. Ao seguir as instruções, alguns arquivos da Spec e do histórico foram apagados. Identifiquei o problema e recuperei os arquivos por meio de cópias de snapshot guardadas em `docs/ia/_recuperado/`. Depois desse incidente, passei a utilizar `[IO.File]` para leitura e a fazer backups antes de editar documentos.
+* **Docstring sem acentos no `wordcount`:** durante a conferência da implementação, identifiquei que a documentação precisava preservar os acentos. O teste que verificava a expressão "não utiliza Hadoop" também ajudou a identificar a inconsistência. A correção foi realizada antes da validação.
+* **Job ETL sem memória em escala:** seguindo as instruções de execução, realizei o teste com 5 milhões de eventos e identifiquei um `OutOfMemoryError`. A partir da análise do resultado, apliquei a correção orientada: remoção de `cache()` e aumento do heap para 2 GB.
+* **Rótulos sobrepostos no gráfico de sentimento:** ao abrir e conferir a imagem produzida, identifiquei a sobreposição dos rótulos. Ajustei o eixo y seguindo a orientação técnica.
+* **Credenciais coladas no chat:** durante a interação, compartilhei credenciais temporárias do Learner Lab. A IA orientou que fossem substituídas e que as novas credenciais fossem mantidas em um arquivo `~/.aws/credentials`, fora do projeto. Também foram removidas dos registros de `docs/ia/`, utilizando o marcador `[CREDENCIAL REMOVIDA]`. O Lab foi reiniciado, invalidando as credenciais anteriores.
+* **ARN de sessão no lugar do ARN da role:** ao conferir a configuração do `terraform.tfvars`, identifiquei que havia sido utilizado um ARN de sessão (`assumed-role/voclabs/...`). A validação implementada no Terraform recusou esse formato, e corrigi o valor para `role/LabRole`, conforme a orientação.
+* **`SystemExit: 0` no Glue:** durante a execução real na AWS, identifiquei uma falha no job causada pelo uso de `sys.exit(0)` no script. Após analisar o log e receber a orientação para corrigir o encerramento do processo, apliquei a alteração em `etl_job.py`.
+* **Afirmação sem comprovação em `nuvem.md`:** durante a revisão da documentação, identifiquei que a afirmação "não fez spill" não possuía medição que a comprovasse. Retirei essa informação para evitar registrar uma conclusão sem evidência.
 
+## Reflexão
+
+A IA foi utilizada como ferramenta de apoio durante o desenvolvimento, principalmente para orientar a análise do projeto, organizar as etapas, explicar decisões técnicas, sugerir procedimentos de implementação e indicar formas de validação.
+
+As orientações foram especialmente úteis nas atividades que envolviam grande volume de trabalho e critérios objetivos de verificação, como os testes dos 11 contratos, os scripts de medição e o cálculo de custos com preços oficiais. Nessas situações, pude seguir os procedimentos indicados, executar os testes e comparar os resultados obtidos com os valores esperados.
+
+Entretanto, percebi que as orientações da IA não deveriam ser aceitas automaticamente. Durante o desenvolvimento, precisei analisar mensagens de erro, conferir arquivos, executar comandos, avaliar resultados e decidir quais sugestões realmente atendiam aos requisitos. Alguns problemas só foram identificados quando realizei testes práticos, como o erro de memória do job ETL e a falha de execução no Glue.
+
+Também foi necessário ter atenção às informações que não podiam ser comprovadas diretamente. Isso aconteceu com algumas afirmações sobre o Learner Lab, pois a SCP do bucket continua **[A VALIDAR]**, com as extrapolações de tempo do Glue e com os próprios registros das conversas, que foram organizados com auxílio da IA e ainda exigem conferência da autora.
+
+Um aprendizado importante foi perceber a diferença entre uma sugestão técnica e um resultado comprovado. A IA pode indicar um caminho, mas cabe a mim executar, verificar e decidir se o resultado atende ao que foi solicitado.
+
+Os resultados mais relevantes apareceram quando segui as orientações de medir em vez de supor. Por exemplo, o modelo de ML ficou **abaixo da linha de base em escala (0,8112 contra 0,9000)**, e a concordância de 100% do sentimento foi obtida a partir dos 9 textos fixos do gerador. Essas informações só ficaram claras após a execução das métricas na escala completa.
+
+Concluo que a IA contribuiu como ferramenta de orientação e apoio técnico, mas o desenvolvimento exigiu minha participação ativa na execução dos procedimentos, na análise dos resultados, na correção dos problemas e na validação das evidências. O uso da ferramenta não substituiu a necessidade de compreender as decisões técnicas e conferir cada etapa do trabalho.
