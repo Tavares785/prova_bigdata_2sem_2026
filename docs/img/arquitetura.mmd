@@ -1,0 +1,23 @@
+flowchart LR
+    subgraph LOCAL["Execução local — Python e Docker"]
+        GEN["gerar_dados.py\nDados sintéticos"] --> INPUT["data/\nJSONL e Parquet"]
+        INPUT --> STAGES["Estágios analíticos\nwordcount · stream · nosql · rdd\nsql · ml · nlp · dw · viz"]
+        STAGES --> CSV["CSV e métricas\nvalidação e testes"]
+        RUN["run.sh / Docker"] --> STAGES
+    end
+
+    subgraph AWS["AWS Academy Learner Lab — us-east-1"]
+        RAW["S3 raw/\narquivos originais em escala"] --> GLUE["AWS Glue ETL\nvalidação e transformação"]
+        GLUE --> SILVER["S3 silver/\nParquet tipado e validado"]
+        GLUE --> QUAR["S3 quarentena/\nrejeitados e motivos"]
+        SILVER --> GOLD["S3 gold/\ntabelas de negócio"]
+        GOLD --> CRAWLER["Glue Crawler"]
+        CRAWLER --> CATALOG["Glue Data Catalog"]
+        CATALOG --> ATHENA["Athena\nconsultas e evidências"]
+        TF["Terraform\ninfraestrutura reproduzível"] -. provisiona .-> RAW
+        TF -. provisiona .-> GLUE
+        TF -. provisiona .-> CRAWLER
+    end
+
+    INPUT -. upload controlado .-> RAW
+    CSV -. comparação / documentação .-> GOLD
