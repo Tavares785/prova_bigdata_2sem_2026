@@ -1,0 +1,6 @@
+# Scripts shell sempre com LF, mesmo em checkout no Windows.
+*.sh text eol=lf
+Dockerfile text eol=lf
+*.py text eol=lf
+# Dados de referência: nunca converter fim de linha.
+data/** -text

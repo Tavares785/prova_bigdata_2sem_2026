@@ -1,0 +1,13 @@
+.git
+.venv
+venv
+**/__pycache__
+.pytest_cache
+.hypothesis
+aws-lab/data
+aws-lab/infra/.terraform
+*.tfstate*
+*.tfvars
+.env
+spark-warehouse
+metastore_db
