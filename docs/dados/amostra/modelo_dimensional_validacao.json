@@ -1,0 +1,22 @@
+{
+  "fato_igual_eventos": true,
+  "fks_orfas": 0,
+  "linhas_da_consulta": 3,
+  "linhas_por_tabela": {
+    "dim_data": 1,
+    "dim_produto": 10,
+    "dim_tipo_evento": 3,
+    "dim_usuario": 39,
+    "fato_evento": 60,
+    "fato_review": 15
+  },
+  "meses": 1,
+  "meses_em_primeiro_por_categoria": {
+    "moda": 1
+  },
+  "receita_igual_estagio_sql": true,
+  "taxa_conversao_mensal_min_max": [
+    12.5,
+    25.0
+  ]
+}

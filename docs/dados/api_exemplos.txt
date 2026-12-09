@@ -1,0 +1,53 @@
+# API pronta em 0.13 s após o início do processo
+
+$ curl -s -i localhost:8000/health (resumido: status, Content-Type, Allow e corpo)
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+{"status": "ok"}
+
+$ curl -s -i localhost:8000/receita-por-categoria (resumido: status, Content-Type, Allow e corpo)
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+[{"category": "eletronicos", "revenue": "679.58"}, {"category": "livros", "revenue": "885.52"}, {"category": "moda", "revenue": "251.16"}]
+
+$ curl -s -i localhost:8000/receita-por-categoria/livros (resumido: status, Content-Type, Allow e corpo)
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+{"category": "livros", "revenue": "885.52"}
+
+$ curl -s -i localhost:8000/receita-por-categoria/xyz (resumido: status, Content-Type, Allow e corpo)
+HTTP/1.1 404 Not Found
+Content-Type: application/json; charset=utf-8
+{"erro": "categoria não encontrada: xyz"}
+
+$ curl -s -i localhost:8000/top-categorias (resumido: status, Content-Type, Allow e corpo)
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+[{"category": "livros", "pct_share": "48.76", "rank": 1, "revenue": "885.52"}, {"category": "eletronicos", "pct_share": "37.42", "rank": 2, "revenue": "679.58"}, {"category": "moda", "pct_share": "13.83", "rank": 3, "revenue": "251.16"}]
+
+$ curl -s -i localhost:8000/resumo (resumido: status, Content-Type, Allow e corpo)
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+{"categorias_ranqueadas": ["livros", "eletronicos", "moda"], "event_counts": {"add_to_cart": 14, "purchase": 6, "view": 40}, "ml_accuracy": 0.9444, "products_por_categoria": {"eletronicos": 4, "livros": 3, "moda": 3}, "sentiment_counts": {"neg": 10, "neu": 3, "pos": 2}, "top_category": "livros", "usuarios_com_receita": 6}
+
+$ curl -s -i -X POST localhost:8000/resumo (resumido: status, Content-Type, Allow e corpo)
+HTTP/1.1 405 Method Not Allowed
+Content-Type: application/json; charset=utf-8
+Allow: GET
+{"erro": "método POST não permitido; use GET"}
+
+$ curl -s -i -X DELETE localhost:8000/top-categorias (resumido: status, Content-Type, Allow e corpo)
+HTTP/1.1 405 Method Not Allowed
+Content-Type: application/json; charset=utf-8
+Allow: GET
+{"erro": "método DELETE não permitido; use GET"}
+
+$ curl -s -i localhost:8000/nada (resumido: status, Content-Type, Allow e corpo)
+HTTP/1.1 404 Not Found
+Content-Type: application/json; charset=utf-8
+{"erro": "caminho inexistente: /nada"}
+
+$ curl -s -i localhost:8000/health/?x=1 (resumido: status, Content-Type, Allow e corpo)
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+{"status": "ok"}

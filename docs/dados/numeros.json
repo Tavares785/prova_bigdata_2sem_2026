@@ -1,0 +1,1511 @@
+{
+  "amostra": {
+    "eventos": {
+      "categorias": 3,
+      "dias_com_evento": 1,
+      "duracao_dias": 0.04,
+      "event_counts": {
+        "add_to_cart": 14,
+        "purchase": 6,
+        "view": 40
+      },
+      "event_pct": {
+        "add_to_cart": 23.33,
+        "purchase": 10.0,
+        "view": 66.67
+      },
+      "eventos": 60,
+      "eventos_por_dia_mediana": 60.0,
+      "eventos_por_minuto": 1.017,
+      "intervalo_mediano_s": 60.0,
+      "marcas": 5,
+      "preco_evento_max": 520.12,
+      "preco_evento_min": 23.84,
+      "produtos_com_evento": 10,
+      "produtos_no_catalogo": 10,
+      "receita_total": 1816.26,
+      "ticket_medio": 302.71,
+      "ts_fim_utc": "2024-01-01T00:59:00+00:00",
+      "ts_inicio_utc": "2024-01-01T00:00:00+00:00",
+      "usuarios_com_compra": 6,
+      "usuarios_distintos": 39
+    },
+    "inventario": {
+      "arquivos": {
+        "events.jsonl": {
+          "bytes": 7730,
+          "bytes_por_linha": 128.8,
+          "formato": "JSON Lines",
+          "linhas": 60
+        },
+        "events.parquet": {
+          "bytes": 5798,
+          "bytes_por_linha": 96.6,
+          "formato": "Parquet (Snappy)",
+          "linhas": 60
+        },
+        "features.parquet": {
+          "bytes": 6009,
+          "bytes_por_linha": 100.2,
+          "formato": "Parquet (Snappy)",
+          "linhas": 60
+        },
+        "products.json": {
+          "bytes": 1416,
+          "bytes_por_linha": 141.6,
+          "formato": "array JSON",
+          "linhas": 10
+        },
+        "products.parquet": {
+          "bytes": 4068,
+          "bytes_por_linha": 406.8,
+          "formato": "Parquet (Snappy)",
+          "linhas": 10
+        },
+        "reviews.jsonl": {
+          "bytes": 1772,
+          "bytes_por_linha": 118.1,
+          "formato": "JSON Lines (texto livre)",
+          "linhas": 15
+        },
+        "titles.txt": {
+          "bytes": 215,
+          "bytes_por_linha": 21.5,
+          "formato": "texto puro",
+          "linhas": 10
+        }
+      },
+      "bytes_total": 27008
+    },
+    "ml": {
+      "arvore": {
+        "accuracy": 0.9444,
+        "accuracy_treino": 1.0,
+        "classe_0": {
+          "f1": 0.9697,
+          "precision": 0.9412,
+          "recall": 1.0,
+          "suporte": 16
+        },
+        "classe_1": {
+          "f1": 0.6667,
+          "precision": 1.0,
+          "recall": 0.5,
+          "suporte": 2
+        },
+        "folhas": 7,
+        "matriz_confusao": [
+          [
+            16,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "profundidade": 4
+      },
+      "baseline": {
+        "accuracy": 0.8889,
+        "classe_0": {
+          "f1": 0.9412,
+          "precision": 0.8889,
+          "recall": 1.0,
+          "suporte": 16
+        },
+        "classe_1": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "suporte": 2
+        },
+        "matriz_confusao": [
+          [
+            16,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      "baseline_classe_majoritaria": 0,
+      "com_event_type_idx": {
+        "accuracy": 1.0,
+        "classe_0": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "suporte": 16
+        },
+        "classe_1": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "suporte": 2
+        },
+        "matriz_confusao": [
+          [
+            16,
+            0
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      "event_type_idx_x_converteu": {
+        "0": {
+          "0": 40,
+          "1": 0
+        },
+        "1": {
+          "0": 14,
+          "1": 0
+        },
+        "2": {
+          "0": 0,
+          "1": 6
+        }
+      },
+      "linhas": 60,
+      "pct_positivos_total": 10.0,
+      "positivos_teste": 2,
+      "positivos_treino": 4,
+      "teste": 18,
+      "treino": 42
+    },
+    "saidas": {
+      "catalog_query.json": {
+        "eletronicos": 4,
+        "livros": 3,
+        "moda": 3
+      },
+      "dashboard_dataset.csv": [
+        {
+          "category": "livros",
+          "pct_share": "48.76",
+          "rank": "1",
+          "revenue": "885.52"
+        },
+        {
+          "category": "eletronicos",
+          "pct_share": "37.42",
+          "rank": "2",
+          "revenue": "679.58"
+        },
+        {
+          "category": "moda",
+          "pct_share": "13.83",
+          "rank": "3",
+          "revenue": "251.16"
+        }
+      ],
+      "event_counts.csv": [
+        {
+          "count": "14",
+          "event_type": "add_to_cart"
+        },
+        {
+          "count": "6",
+          "event_type": "purchase"
+        },
+        {
+          "count": "40",
+          "event_type": "view"
+        }
+      ],
+      "ml_metrics.json": {
+        "accuracy": 0.9444
+      },
+      "palavras_distintas": 14,
+      "pipeline_summary.json": {
+        "categorias_ranqueadas": [
+          "livros",
+          "eletronicos",
+          "moda"
+        ],
+        "event_counts": {
+          "add_to_cart": 14,
+          "purchase": 6,
+          "view": 40
+        },
+        "ml_accuracy": 0.9444,
+        "products_por_categoria": {
+          "eletronicos": 4,
+          "livros": 3,
+          "moda": 3
+        },
+        "sentiment_counts": {
+          "neg": 10,
+          "neu": 3,
+          "pos": 2
+        },
+        "top_category": "livros",
+        "usuarios_com_receita": 6
+      },
+      "revenue_by_category.csv": [
+        {
+          "category": "eletronicos",
+          "revenue": "679.58"
+        },
+        {
+          "category": "livros",
+          "revenue": "885.52"
+        },
+        {
+          "category": "moda",
+          "revenue": "251.16"
+        }
+      ],
+      "revenue_by_user.csv": [
+        {
+          "revenue": "365.40",
+          "user_id": "1000"
+        },
+        {
+          "revenue": "126.41",
+          "user_id": "1014"
+        },
+        {
+          "revenue": "124.75",
+          "user_id": "1024"
+        },
+        {
+          "revenue": "401.43",
+          "user_id": "1029"
+        },
+        {
+          "revenue": "520.12",
+          "user_id": "1038"
+        },
+        {
+          "revenue": "278.15",
+          "user_id": "1049"
+        }
+      ],
+      "tempos.csv": [
+        {
+          "codigo_saida": "0",
+          "estagio": "wordcount",
+          "segundos": "0.1"
+        },
+        {
+          "codigo_saida": "0",
+          "estagio": "stream",
+          "segundos": "9.8"
+        },
+        {
+          "codigo_saida": "0",
+          "estagio": "nosql",
+          "segundos": "0.0"
+        },
+        {
+          "codigo_saida": "0",
+          "estagio": "rdd",
+          "segundos": "5.5"
+        },
+        {
+          "codigo_saida": "0",
+          "estagio": "sql",
+          "segundos": "7.2"
+        },
+        {
+          "codigo_saida": "0",
+          "estagio": "ml",
+          "segundos": "1.0"
+        },
+        {
+          "codigo_saida": "0",
+          "estagio": "nlp",
+          "segundos": "0.0"
+        },
+        {
+          "codigo_saida": "0",
+          "estagio": "dw",
+          "segundos": "0.0"
+        },
+        {
+          "codigo_saida": "0",
+          "estagio": "viz",
+          "segundos": "0.0"
+        },
+        {
+          "codigo_saida": "0",
+          "estagio": "pipeline",
+          "segundos": "12.7"
+        }
+      ],
+      "top_categories.csv": [
+        {
+          "category": "livros",
+          "rank": "1",
+          "revenue": "885.52"
+        },
+        {
+          "category": "eletronicos",
+          "rank": "2",
+          "revenue": "679.58"
+        },
+        {
+          "category": "moda",
+          "rank": "3",
+          "revenue": "251.16"
+        }
+      ],
+      "usuarios_com_receita": 6,
+      "wordcount.csv": [
+        {
+          "count": "4",
+          "word": "premium"
+        },
+        {
+          "count": "4",
+          "word": "umbrella"
+        },
+        {
+          "count": "3",
+          "word": "camiseta"
+        },
+        {
+          "count": "3",
+          "word": "livro"
+        },
+        {
+          "count": "3",
+          "word": "tenis"
+        },
+        {
+          "count": "3",
+          "word": "ultra"
+        },
+        {
+          "count": "2",
+          "word": "acme"
+        },
+        {
+          "count": "2",
+          "word": "globex"
+        },
+        {
+          "count": "1",
+          "word": "basico"
+        },
+        {
+          "count": "1",
+          "word": "initech"
+        },
+        {
+          "count": "1",
+          "word": "mega"
+        },
+        {
+          "count": "1",
+          "word": "monitor"
+        },
+        {
+          "count": "1",
+          "word": "soylent"
+        },
+        {
+          "count": "1",
+          "word": "super"
+        }
+      ]
+    },
+    "sentimento": {
+      "concordancia_com_faixa_de_rating_pct": 100.0,
+      "contagem": {
+        "neg": 10,
+        "neu": 3,
+        "pos": 2
+      },
+      "crosstab": {
+        "neg": {
+          "1": 5,
+          "2": 5,
+          "3": 0,
+          "4": 0
+        },
+        "neu": {
+          "1": 0,
+          "2": 0,
+          "3": 3,
+          "4": 0
+        },
+        "pos": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 2
+        }
+      },
+      "media_rating_por_sentimento": {
+        "neg": 1.5,
+        "neu": 3.0,
+        "pos": 4.0
+      },
+      "por_texto": [
+        {
+          "rating_max": 2,
+          "rating_min": 1,
+          "reviews": 5,
+          "sentiment": "neg",
+          "text": "ruim veio defeito atendimento horrivel",
+          "tokens_neg": 3,
+          "tokens_pos": 0
+        },
+        {
+          "rating_max": 2,
+          "rating_min": 1,
+          "reviews": 3,
+          "sentiment": "neg",
+          "text": "decepcionado produto fraco perda de dinheiro",
+          "tokens_neg": 3,
+          "tokens_pos": 0
+        },
+        {
+          "rating_max": 2,
+          "rating_min": 2,
+          "reviews": 2,
+          "sentiment": "neg",
+          "text": "pessimo quebrou rapido nao recomendo",
+          "tokens_neg": 3,
+          "tokens_pos": 1
+        },
+        {
+          "rating_max": 3,
+          "rating_min": 3,
+          "reviews": 2,
+          "sentiment": "neu",
+          "text": "razoavel cumpre o basico sem surpresas",
+          "tokens_neg": 0,
+          "tokens_pos": 0
+        },
+        {
+          "rating_max": 3,
+          "rating_min": 3,
+          "reviews": 1,
+          "sentiment": "neu",
+          "text": "mediano poderia ser melhor mas serve",
+          "tokens_neg": 0,
+          "tokens_pos": 0
+        },
+        {
+          "rating_max": 4,
+          "rating_min": 4,
+          "reviews": 1,
+          "sentiment": "pos",
+          "text": "otima qualidade entrega rapida satisfeito",
+          "tokens_neg": 0,
+          "tokens_pos": 4
+        },
+        {
+          "rating_max": 4,
+          "rating_min": 4,
+          "reviews": 1,
+          "sentiment": "pos",
+          "text": "produto excelente adorei recomendo muito",
+          "tokens_neg": 0,
+          "tokens_pos": 4
+        }
+      ],
+      "reviews": 15,
+      "textos_distintos": 7
+    }
+  },
+  "casos_lexico": [
+    {
+      "esperado_por_um_humano": "neg",
+      "frase": "nao recomendo",
+      "lexico": "neu",
+      "negativos": [
+        "nao"
+      ],
+      "positivos": [
+        "recomendo"
+      ]
+    },
+    {
+      "esperado_por_um_humano": "neg",
+      "frase": "nao gostei",
+      "lexico": "neu",
+      "negativos": [
+        "nao"
+      ],
+      "positivos": [
+        "gostei"
+      ]
+    },
+    {
+      "esperado_por_um_humano": "pos",
+      "frase": "nao e ruim",
+      "lexico": "neg",
+      "negativos": [
+        "nao",
+        "ruim"
+      ],
+      "positivos": []
+    },
+    {
+      "esperado_por_um_humano": "neg",
+      "frase": "muito ruim",
+      "lexico": "neu",
+      "negativos": [
+        "ruim"
+      ],
+      "positivos": [
+        "muito"
+      ]
+    },
+    {
+      "esperado_por_um_humano": "neg",
+      "frase": "bem ruim",
+      "lexico": "neu",
+      "negativos": [
+        "ruim"
+      ],
+      "positivos": [
+        "bem"
+      ]
+    },
+    {
+      "esperado_por_um_humano": "neg",
+      "frase": "super lento",
+      "lexico": "pos",
+      "negativos": [],
+      "positivos": [
+        "super"
+      ]
+    },
+    {
+      "esperado_por_um_humano": "pos",
+      "frase": "Excelente produto",
+      "lexico": "neu",
+      "negativos": [],
+      "positivos": []
+    },
+    {
+      "esperado_por_um_humano": "pos",
+      "frase": "excelente!",
+      "lexico": "neu",
+      "negativos": [],
+      "positivos": []
+    },
+    {
+      "esperado_por_um_humano": "pos",
+      "frase": "entrega ótima",
+      "lexico": "neu",
+      "negativos": [],
+      "positivos": []
+    },
+    {
+      "esperado_por_um_humano": "pos",
+      "frase": "chegou rapido",
+      "lexico": "neu",
+      "negativos": [],
+      "positivos": []
+    },
+    {
+      "esperado_por_um_humano": "neg",
+      "frase": "adorei mas quebrou",
+      "lexico": "neu",
+      "negativos": [
+        "quebrou"
+      ],
+      "positivos": [
+        "adorei"
+      ]
+    },
+    {
+      "esperado_por_um_humano": "neg",
+      "frase": "que perfeito quebrou no primeiro dia",
+      "lexico": "neu",
+      "negativos": [
+        "quebrou"
+      ],
+      "positivos": [
+        "perfeito"
+      ]
+    }
+  ],
+  "escala": {
+    "derivados": {
+      "anos_cobertos_por_ts": 9.51,
+      "eventos_em_1_tib_jsonl": 8406727604,
+      "eventos_por_segundo_se_5M_em_1_dia": 57.87,
+      "hdfs_1_tib": {
+        "bloco_bytes": 134217728,
+        "blocos_cheios": 8191,
+        "blocos_logicos": 8192,
+        "bytes_arquivo": 1099511627776,
+        "espaco_bruto_bytes": 3298534883328,
+        "espaco_bruto_gib": 3072.0,
+        "espaco_bruto_mib": 3145728.0,
+        "espaco_se_blocos_cheios_gib": 3072.0,
+        "mib_arquivo": 1048576.0,
+        "razao_arquivo_bloco": 8192.0,
+        "replicacao": 3,
+        "replicas_de_bloco": 24576,
+        "ultimo_bloco_bytes": 134217728,
+        "ultimo_bloco_mib": 128.0
+      },
+      "jsonl_sobre_parquet_eventos_x": 7.36,
+      "parquet_sobre_jsonl_eventos_pct": 13.59
+    },
+    "etl_local": {
+      "bytes": {
+        "gold/funil_por_categoria": 2296,
+        "gold/receita_por_categoria": 835,
+        "quarentena/events": 1084,
+        "quarentena/products": 988,
+        "quarentena/reviews": 906,
+        "silver/events": 137810464,
+        "silver/products": 2526202,
+        "silver/reviews": 13512951
+      },
+      "funil_por_categoria": [
+        {
+          "add_to_cart": "300855",
+          "category": "casa",
+          "purchases": "100951",
+          "taxa_carrinho_pct": "49.92",
+          "taxa_conversao_pct": "16.75",
+          "ticket_medio": "255.24",
+          "views": "602670"
+        },
+        {
+          "add_to_cart": "300839",
+          "category": "eletronicos",
+          "purchases": "100496",
+          "taxa_carrinho_pct": "49.90",
+          "taxa_conversao_pct": "16.67",
+          "ticket_medio": "256.19",
+          "views": "602853"
+        },
+        {
+          "add_to_cart": "296487",
+          "category": "esporte",
+          "purchases": "99098",
+          "taxa_carrinho_pct": "49.85",
+          "taxa_conversao_pct": "16.66",
+          "ticket_medio": "253.05",
+          "views": "594729"
+        },
+        {
+          "add_to_cart": "298446",
+          "category": "livros",
+          "purchases": "99347",
+          "taxa_carrinho_pct": "49.88",
+          "taxa_conversao_pct": "16.61",
+          "ticket_medio": "254.82",
+          "views": "598291"
+        },
+        {
+          "add_to_cart": "301024",
+          "category": "moda",
+          "purchases": "100446",
+          "taxa_carrinho_pct": "49.88",
+          "taxa_conversao_pct": "16.64",
+          "ticket_medio": "255.60",
+          "views": "603468"
+        }
+      ],
+      "particoes_ano_silver_events": [
+        "ano=2024",
+        "ano=2025",
+        "ano=2026",
+        "ano=2027",
+        "ano=2028",
+        "ano=2029",
+        "ano=2030",
+        "ano=2031",
+        "ano=2032",
+        "ano=2033"
+      ],
+      "particoes_mes_silver_events": 115,
+      "qualidade": [
+        {
+          "base": "products",
+          "dt_processamento": "2026-12-09T20:15:06Z",
+          "motivo": "aceito",
+          "quantidade": 250000
+        },
+        {
+          "base": "events",
+          "dt_processamento": "2026-12-09T20:15:06Z",
+          "motivo": "aceito",
+          "quantidade": 5000000
+        },
+        {
+          "base": "reviews",
+          "dt_processamento": "2026-12-09T20:15:06Z",
+          "motivo": "aceito",
+          "quantidade": 1250000
+        }
+      ],
+      "receita_por_categoria": [
+        {
+          "category": "casa",
+          "revenue": "25766547.13"
+        },
+        {
+          "category": "eletronicos",
+          "revenue": "25745953.17"
+        },
+        {
+          "category": "esporte",
+          "revenue": "25076682.32"
+        },
+        {
+          "category": "livros",
+          "revenue": "25315759.77"
+        },
+        {
+          "category": "moda",
+          "revenue": "25674345.26"
+        }
+      ]
+    },
+    "eventos": {
+      "categorias": 5,
+      "dias_com_evento": 3473,
+      "duracao_dias": 3472.22,
+      "event_counts": {
+        "add_to_cart": 1497651,
+        "purchase": 500338,
+        "view": 3002011
+      },
+      "event_pct": {
+        "add_to_cart": 29.95,
+        "purchase": 10.01,
+        "view": 60.04
+      },
+      "eventos": 5000000,
+      "eventos_por_dia_mediana": 1440.0,
+      "eventos_por_minuto": 1.0,
+      "intervalo_mediano_s": 60.0,
+      "marcas": 5,
+      "preco_evento_max": 549.89,
+      "preco_evento_min": 9.03,
+      "produtos_com_evento": 250000,
+      "produtos_no_catalogo": 250000,
+      "receita_total": 127579287.65,
+      "ticket_medio": 254.99,
+      "ts_fim_utc": "2033-07-04T05:19:00+00:00",
+      "ts_inicio_utc": "2024-01-01T00:00:00+00:00",
+      "usuarios_com_compra": 50,
+      "usuarios_distintos": 50
+    },
+    "hdfs_events_jsonl": {
+      "bloco_bytes": 134217728,
+      "blocos_cheios": 4,
+      "blocos_logicos": 5,
+      "bytes_arquivo": 653947457,
+      "espaco_bruto_bytes": 1961842371,
+      "espaco_bruto_gib": 1.827,
+      "espaco_bruto_mib": 1870.96,
+      "espaco_se_blocos_cheios_gib": 1.875,
+      "mib_arquivo": 623.65,
+      "razao_arquivo_bloco": 4.8723,
+      "replicacao": 3,
+      "replicas_de_bloco": 15,
+      "ultimo_bloco_bytes": 117076545,
+      "ultimo_bloco_mib": 111.65
+    },
+    "inventario": {
+      "arquivos": {
+        "events.jsonl": {
+          "bytes": 653947457,
+          "bytes_por_linha": 130.8,
+          "formato": "JSON Lines",
+          "linhas": 5000000
+        },
+        "events.parquet": {
+          "bytes": 88883519,
+          "bytes_por_linha": 17.8,
+          "formato": "Parquet (Snappy)",
+          "linhas": 5000000
+        },
+        "features.parquet": {
+          "bytes": 48040028,
+          "bytes_por_linha": 9.6,
+          "formato": "Parquet (Snappy)",
+          "linhas": 5000000
+        },
+        "products.json": {
+          "bytes": 35255819,
+          "bytes_por_linha": 141.0,
+          "formato": "array JSON",
+          "linhas": 250000
+        },
+        "products.parquet": {
+          "bytes": 2458079,
+          "bytes_por_linha": 9.8,
+          "formato": "Parquet (Snappy)",
+          "linhas": 250000
+        },
+        "reviews.jsonl": {
+          "bytes": 150439717,
+          "bytes_por_linha": 120.4,
+          "formato": "JSON Lines (texto livre)",
+          "linhas": 1250000
+        },
+        "titles.txt": {
+          "bytes": 5231908,
+          "bytes_por_linha": 20.9,
+          "formato": "texto puro",
+          "linhas": 250000
+        }
+      },
+      "bytes_total": 984256527
+    },
+    "ml": {
+      "arvore": {
+        "accuracy": 0.8112,
+        "accuracy_treino": 0.9995,
+        "classe_0": {
+          "f1": 0.8945,
+          "precision": 0.8999,
+          "recall": 0.889,
+          "suporte": 1350073
+        },
+        "classe_1": {
+          "f1": 0.104,
+          "precision": 0.0989,
+          "recall": 0.1097,
+          "suporte": 149927
+        },
+        "folhas": 644969,
+        "matriz_confusao": [
+          [
+            1200281,
+            149792
+          ],
+          [
+            133479,
+            16448
+          ]
+        ],
+        "profundidade": 143
+      },
+      "baseline": {
+        "accuracy": 0.9,
+        "classe_0": {
+          "f1": 0.9474,
+          "precision": 0.9,
+          "recall": 1.0,
+          "suporte": 1350073
+        },
+        "classe_1": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "suporte": 149927
+        },
+        "matriz_confusao": [
+          [
+            1350073,
+            0
+          ],
+          [
+            149927,
+            0
+          ]
+        ]
+      },
+      "baseline_classe_majoritaria": 0,
+      "com_event_type_idx": {
+        "accuracy": 1.0,
+        "classe_0": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "suporte": 1350073
+        },
+        "classe_1": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "suporte": 149927
+        },
+        "matriz_confusao": [
+          [
+            1350073,
+            0
+          ],
+          [
+            0,
+            149927
+          ]
+        ]
+      },
+      "event_type_idx_x_converteu": {
+        "0": {
+          "0": 3002011,
+          "1": 0
+        },
+        "1": {
+          "0": 1497651,
+          "1": 0
+        },
+        "2": {
+          "0": 0,
+          "1": 500338
+        }
+      },
+      "linhas": 5000000,
+      "pct_positivos_total": 10.01,
+      "positivos_teste": 149927,
+      "positivos_treino": 350411,
+      "teste": 1500000,
+      "treino": 3500000
+    },
+    "saidas": {
+      "catalog_query.json": {
+        "casa": 50240,
+        "eletronicos": 50217,
+        "esporte": 49497,
+        "livros": 49879,
+        "moda": 50167
+      },
+      "dashboard_dataset.csv": [
+        {
+          "category": "casa",
+          "pct_share": "20.20",
+          "rank": "1",
+          "revenue": "25766547.13"
+        },
+        {
+          "category": "eletronicos",
+          "pct_share": "20.18",
+          "rank": "2",
+          "revenue": "25745953.17"
+        },
+        {
+          "category": "moda",
+          "pct_share": "20.12",
+          "rank": "3",
+          "revenue": "25674345.26"
+        },
+        {
+          "category": "livros",
+          "pct_share": "19.84",
+          "rank": "4",
+          "revenue": "25315759.77"
+        },
+        {
+          "category": "esporte",
+          "pct_share": "19.66",
+          "rank": "5",
+          "revenue": "25076682.32"
+        }
+      ],
+      "ml_metrics.json": {
+        "accuracy": 0.8112
+      },
+      "palavras_distintas": 18,
+      "revenue_by_category.csv": [
+        {
+          "category": "casa",
+          "revenue": "25766547.13"
+        },
+        {
+          "category": "eletronicos",
+          "revenue": "25745953.17"
+        },
+        {
+          "category": "esporte",
+          "revenue": "25076682.32"
+        },
+        {
+          "category": "livros",
+          "revenue": "25315759.77"
+        },
+        {
+          "category": "moda",
+          "revenue": "25674345.26"
+        }
+      ],
+      "revenue_by_user.csv": [
+        {
+          "revenue": "2552956.83",
+          "user_id": "1000"
+        },
+        {
+          "revenue": "2622236.80",
+          "user_id": "1001"
+        },
+        {
+          "revenue": "2573551.62",
+          "user_id": "1002"
+        },
+        {
+          "revenue": "2564957.57",
+          "user_id": "1003"
+        },
+        {
+          "revenue": "2552806.76",
+          "user_id": "1004"
+        },
+        {
+          "revenue": "2584156.55",
+          "user_id": "1005"
+        },
+        {
+          "revenue": "2563679.11",
+          "user_id": "1006"
+        },
+        {
+          "revenue": "2518510.81",
+          "user_id": "1007"
+        },
+        {
+          "revenue": "2575783.56",
+          "user_id": "1008"
+        },
+        {
+          "revenue": "2551520.91",
+          "user_id": "1009"
+        },
+        {
+          "revenue": "2563211.50",
+          "user_id": "1010"
+        },
+        {
+          "revenue": "2545549.86",
+          "user_id": "1011"
+        },
+        {
+          "revenue": "2538866.26",
+          "user_id": "1012"
+        },
+        {
+          "revenue": "2555155.25",
+          "user_id": "1013"
+        },
+        {
+          "revenue": "2573884.97",
+          "user_id": "1014"
+        },
+        {
+          "revenue": "2517914.24",
+          "user_id": "1015"
+        },
+        {
+          "revenue": "2581539.75",
+          "user_id": "1016"
+        },
+        {
+          "revenue": "2550107.73",
+          "user_id": "1017"
+        },
+        {
+          "revenue": "2559499.96",
+          "user_id": "1018"
+        },
+        {
+          "revenue": "2529774.66",
+          "user_id": "1019"
+        },
+        {
+          "revenue": "2569418.04",
+          "user_id": "1020"
+        },
+        {
+          "revenue": "2578912.17",
+          "user_id": "1021"
+        },
+        {
+          "revenue": "2532341.51",
+          "user_id": "1022"
+        },
+        {
+          "revenue": "2562092.48",
+          "user_id": "1023"
+        },
+        {
+          "revenue": "2507760.20",
+          "user_id": "1024"
+        },
+        {
+          "revenue": "2524804.80",
+          "user_id": "1025"
+        },
+        {
+          "revenue": "2555585.15",
+          "user_id": "1026"
+        },
+        {
+          "revenue": "2558929.46",
+          "user_id": "1027"
+        },
+        {
+          "revenue": "2551098.36",
+          "user_id": "1028"
+        },
+        {
+          "revenue": "2527337.46",
+          "user_id": "1029"
+        },
+        {
+          "revenue": "2617649.00",
+          "user_id": "1030"
+        },
+        {
+          "revenue": "2500420.78",
+          "user_id": "1031"
+        },
+        {
+          "revenue": "2483560.51",
+          "user_id": "1032"
+        },
+        {
+          "revenue": "2524897.20",
+          "user_id": "1033"
+        },
+        {
+          "revenue": "2553203.22",
+          "user_id": "1034"
+        },
+        {
+          "revenue": "2520735.18",
+          "user_id": "1035"
+        },
+        {
+          "revenue": "2573417.24",
+          "user_id": "1036"
+        },
+        {
+          "revenue": "2539275.75",
+          "user_id": "1037"
+        },
+        {
+          "revenue": "2542961.95",
+          "user_id": "1038"
+        },
+        {
+          "revenue": "2545836.13",
+          "user_id": "1039"
+        },
+        {
+          "revenue": "2556928.66",
+          "user_id": "1040"
+        },
+        {
+          "revenue": "2543066.62",
+          "user_id": "1041"
+        },
+        {
+          "revenue": "2559501.98",
+          "user_id": "1042"
+        },
+        {
+          "revenue": "2566756.87",
+          "user_id": "1043"
+        },
+        {
+          "revenue": "2591489.37",
+          "user_id": "1044"
+        },
+        {
+          "revenue": "2528194.43",
+          "user_id": "1045"
+        },
+        {
+          "revenue": "2463890.51",
+          "user_id": "1046"
+        },
+        {
+          "revenue": "2565052.11",
+          "user_id": "1047"
+        },
+        {
+          "revenue": "2584253.01",
+          "user_id": "1048"
+        },
+        {
+          "revenue": "2574252.80",
+          "user_id": "1049"
+        }
+      ],
+      "tempos.csv": [
+        {
+          "codigo_saida": "0",
+          "estagio": "wordcount",
+          "segundos": "0.3"
+        },
+        {
+          "codigo_saida": "0",
+          "estagio": "nosql",
+          "segundos": "0.9"
+        },
+        {
+          "codigo_saida": "0",
+          "estagio": "sql",
+          "segundos": "8.9"
+        },
+        {
+          "codigo_saida": "0",
+          "estagio": "rdd",
+          "segundos": "14.8"
+        },
+        {
+          "codigo_saida": "0",
+          "estagio": "ml",
+          "segundos": "39.3"
+        },
+        {
+          "codigo_saida": "0",
+          "estagio": "nlp",
+          "segundos": "4.3"
+        },
+        {
+          "codigo_saida": "0",
+          "estagio": "dw",
+          "segundos": "0.0"
+        },
+        {
+          "codigo_saida": "0",
+          "estagio": "viz",
+          "segundos": "0.0"
+        }
+      ],
+      "top_categories.csv": [
+        {
+          "category": "casa",
+          "rank": "1",
+          "revenue": "25766547.13"
+        },
+        {
+          "category": "eletronicos",
+          "rank": "2",
+          "revenue": "25745953.17"
+        },
+        {
+          "category": "moda",
+          "rank": "3",
+          "revenue": "25674345.26"
+        },
+        {
+          "category": "livros",
+          "rank": "4",
+          "revenue": "25315759.77"
+        },
+        {
+          "category": "esporte",
+          "rank": "5",
+          "revenue": "25076682.32"
+        }
+      ],
+      "usuarios_com_receita": 50,
+      "wordcount.csv": [
+        {
+          "count": "50505",
+          "word": "initech"
+        },
+        {
+          "count": "50413",
+          "word": "ultra"
+        },
+        {
+          "count": "50288",
+          "word": "premium"
+        },
+        {
+          "count": "50032",
+          "word": "soylent"
+        },
+        {
+          "count": "50007",
+          "word": "basico"
+        },
+        {
+          "count": "49934",
+          "word": "umbrella"
+        },
+        {
+          "count": "49778",
+          "word": "globex"
+        },
+        {
+          "count": "49751",
+          "word": "acme"
+        },
+        {
+          "count": "49732",
+          "word": "super"
+        },
+        {
+          "count": "49560",
+          "word": "mega"
+        },
+        {
+          "count": "31556",
+          "word": "fone"
+        },
+        {
+          "count": "31409",
+          "word": "livro"
+        },
+        {
+          "count": "31392",
+          "word": "tenis"
+        },
+        {
+          "count": "31250",
+          "word": "cadeira"
+        },
+        {
+          "count": "31240",
+          "word": "camiseta"
+        },
+        {
+          "count": "31157",
+          "word": "mochila"
+        },
+        {
+          "count": "31008",
+          "word": "monitor"
+        },
+        {
+          "count": "30988",
+          "word": "panela"
+        }
+      ]
+    },
+    "sentimento": {
+      "concordancia_com_faixa_de_rating_pct": 100.0,
+      "contagem": {
+        "neg": 416584,
+        "neu": 416760,
+        "pos": 416656
+      },
+      "crosstab": {
+        "neg": {
+          "1": 207701,
+          "2": 208883,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        },
+        "neu": {
+          "1": 0,
+          "2": 0,
+          "3": 416760,
+          "4": 0,
+          "5": 0
+        },
+        "pos": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 208363,
+          "5": 208293
+        }
+      },
+      "media_rating_por_sentimento": {
+        "neg": 1.501,
+        "neu": 3.0,
+        "pos": 4.5
+      },
+      "por_texto": [
+        {
+          "rating_max": 2,
+          "rating_min": 1,
+          "reviews": 139425,
+          "sentiment": "neg",
+          "text": "pessimo quebrou rapido nao recomendo",
+          "tokens_neg": 3,
+          "tokens_pos": 1
+        },
+        {
+          "rating_max": 5,
+          "rating_min": 4,
+          "reviews": 139248,
+          "sentiment": "pos",
+          "text": "otima qualidade entrega rapida satisfeito",
+          "tokens_neg": 0,
+          "tokens_pos": 4
+        },
+        {
+          "rating_max": 3,
+          "rating_min": 3,
+          "reviews": 139011,
+          "sentiment": "neu",
+          "text": "razoavel cumpre o basico sem surpresas",
+          "tokens_neg": 0,
+          "tokens_pos": 0
+        },
+        {
+          "rating_max": 5,
+          "rating_min": 4,
+          "reviews": 138956,
+          "sentiment": "pos",
+          "text": "perfeito funcionou super bem gostei bastante",
+          "tokens_neg": 0,
+          "tokens_pos": 6
+        },
+        {
+          "rating_max": 3,
+          "rating_min": 3,
+          "reviews": 138897,
+          "sentiment": "neu",
+          "text": "produto ok dentro do esperado nada demais",
+          "tokens_neg": 0,
+          "tokens_pos": 0
+        },
+        {
+          "rating_max": 3,
+          "rating_min": 3,
+          "reviews": 138852,
+          "sentiment": "neu",
+          "text": "mediano poderia ser melhor mas serve",
+          "tokens_neg": 0,
+          "tokens_pos": 0
+        },
+        {
+          "rating_max": 2,
+          "rating_min": 1,
+          "reviews": 138596,
+          "sentiment": "neg",
+          "text": "ruim veio defeito atendimento horrivel",
+          "tokens_neg": 3,
+          "tokens_pos": 0
+        },
+        {
+          "rating_max": 2,
+          "rating_min": 1,
+          "reviews": 138563,
+          "sentiment": "neg",
+          "text": "decepcionado produto fraco perda de dinheiro",
+          "tokens_neg": 3,
+          "tokens_pos": 0
+        },
+        {
+          "rating_max": 5,
+          "rating_min": 4,
+          "reviews": 138452,
+          "sentiment": "pos",
+          "text": "produto excelente adorei recomendo muito",
+          "tokens_neg": 0,
+          "tokens_pos": 4
+        }
+      ],
+      "reviews": 1250000,
+      "textos_distintos": 9
+    }
+  },
+  "escala_vs_amostra": {
+    "events.jsonl": 84598.6,
+    "events.parquet": 15330.0,
+    "features.parquet": 7994.7,
+    "products.json": 24898.2,
+    "products.parquet": 604.2,
+    "reviews.jsonl": 84898.3,
+    "titles.txt": 24334.5
+  }
+}

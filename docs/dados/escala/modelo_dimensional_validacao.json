@@ -1,0 +1,26 @@
+{
+  "fato_igual_eventos": true,
+  "fks_orfas": 0,
+  "linhas_da_consulta": 575,
+  "linhas_por_tabela": {
+    "dim_data": 3473,
+    "dim_produto": 250000,
+    "dim_tipo_evento": 3,
+    "dim_usuario": 50,
+    "fato_evento": 5000000,
+    "fato_review": 1250000
+  },
+  "meses": 115,
+  "meses_em_primeiro_por_categoria": {
+    "casa": 27,
+    "eletronicos": 18,
+    "esporte": 27,
+    "livros": 22,
+    "moda": 21
+  },
+  "receita_igual_estagio_sql": true,
+  "taxa_conversao_mensal_min_max": [
+    14.51,
+    20.7
+  ]
+}
