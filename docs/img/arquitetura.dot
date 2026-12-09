@@ -1,0 +1,82 @@
+// Desenho de arquitetura da MercadoFacil (fonte editável).
+// Exportar:  dot -Tpng -Gdpi=150 docs/img/arquitetura.dot -o docs/img/arquitetura.png
+// Explicação das decisões: docs/planejamento.md, seção Arquitetura.
+digraph arquitetura {
+  graph [rankdir=LR, fontname="Helvetica", fontsize=11, nodesep=0.35, ranksep=0.55,
+         labeljust=l, pad=0.3, newrank=true, compound=true];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10,
+         fillcolor="#ffffff", color="#9c9c9c", penwidth=1.1, margin="0.15,0.07"];
+  edge  [fontname="Helvetica", fontsize=8.5, color="#666666", fontcolor="#444444", arrowsize=0.7];
+
+  // ---------------------------------------------------------------- origem
+  subgraph cluster_origem {
+    label="1. ORIGEM (máquina do desenvolvedor)"; style="rounded,filled";
+    fillcolor="#f2f2f2"; color="#cccccc"; fontcolor="#191919";
+    gerador [label="gerar_dados.py\nseed 42, determinístico"];
+    amostra [label="data/amostra/\n60 eventos · 27 KB\nJSONL, JSON, Parquet, TXT", shape=folder];
+    escala  [label="aws-lab/data/escala/\n5 M eventos · 0,98 GB\n(não versionado)", shape=folder];
+    gerador -> amostra [label="--modo amostra"];
+    gerador -> escala  [label="--modo escala"];
+  }
+
+  // ---------------------------------------------------------------- local
+  subgraph cluster_local {
+    label="2. PROCESSAMENTO LOCAL: container Docker (python:3.10-slim-bookworm + JRE 17), sem rede";
+    style="rounded,filled"; fillcolor="#e8f1fc"; color="#84b9f3"; fontcolor="#0e3d7e";
+
+    runsh [label="./run.sh <estágio>\n(CLI única, código de saída 0/≠0)", fillcolor="#cce3fd", color="#257de0"];
+
+    estagios [shape=box, style="rounded,filled", fillcolor="#ffffff", label="estágios da Parte A (um por tema)\l\lwordcount  MapReduce em Python\lstream        Spark Structured Streaming\lnosql          coleção de documentos\lrdd             Spark RDD\lsql              Spark SQL sobre Parquet\lml               scikit-learn (árvore)\lnlp             léxico em Python\ldw → viz      top 5 + participação\l"];
+    pipeline [label="pipeline\norquestra os estágios\n(1 SparkSession)", fillcolor="#cce3fd", color="#257de0"];
+    saidas   [label="saídas\nCSV / JSON\n(arquivo único por estágio)", shape=folder];
+    etl_local[label="job ETL local\n(mesmo código do Glue)\nvolume pequeno"];
+  }
+
+  // ---------------------------------------------------------------- nuvem
+  subgraph cluster_aws {
+    label="3. NUVEM: AWS Academy Learner Lab, us-east-1 (provisionado por Terraform, provider aws 5.31.0, LabRole)";
+    style="rounded,filled"; fillcolor="#fff3e8"; color="#f4a273"; fontcolor="#8a3a0c";
+
+    subgraph cluster_s3 {
+      label="S3 (bucket via CloudFormation)"; style="rounded,dashed"; color="#f4a273"; fontcolor="#8a3a0c";
+      raw    [label="raw/\narquivos originais\nimutável", shape=cylinder];
+      silver [label="silver/\nParquet tipado\nano/mês", shape=cylinder];
+      quar   [label="quarentena/\nrejeitados + motivo", shape=cylinder];
+      gold   [label="gold/\nreceita_por_categoria\nfunil_por_categoria", shape=cylinder];
+    }
+    glue    [label="Glue Job 4.0 (PySpark, 2 × G.1X)\nraw → silver + quarentena → gold", fillcolor="#ffe1cc", color="#f47230"];
+    crawler [label="Glue crawler\n(gold)"];
+    catalogo[label="Glue Data Catalog\nmercadofacil_db"];
+    athena  [label="Athena\nworkgroup mercadofacil-wg"];
+  }
+
+  // ---------------------------------------------------------------- consumo
+  subgraph cluster_consumo {
+    label="4. CONSUMO"; style="rounded,filled"; fillcolor="#e9f7ef"; color="#8fd0a6"; fontcolor="#0b5d1e";
+    api     [label="API HTTP local\n./run.sh api --port 8000\nThreadingHTTPServer, só GET", fillcolor="#d3f0de", color="#008a17"];
+    cliente [label="clientes HTTP\n(curl, painel, scripts)"];
+    graficos[label="docs/img/*.png\n(gerar_graficos.py)"];
+    analista[label="analista\n(SQL no console do Athena)"];
+  }
+
+  // ---------------------------------------------------------------- fluxos
+  amostra -> runsh   [label="--input"];
+  runsh   -> pipeline;
+  runsh   -> estagios [label="um estágio\npor chamada"];
+  pipeline -> estagios [style=dashed, label="chama em\nsequência"];
+  estagios -> saidas;
+  saidas  -> api     [label="4 arquivos lidos\nna inicialização"];
+  api     -> cliente [label="JSON\n200 / 404 / 405"];
+  saidas  -> graficos;
+  escala  -> etl_local [label="--volume\npequeno"];
+  escala  -> raw     [label="upload_raw.sh\n(aws s3 cp)"];
+  raw     -> glue;
+  glue    -> silver;
+  glue    -> quar;
+  glue    -> gold;
+  gold    -> crawler;
+  crawler -> catalogo;
+  catalogo -> athena;
+  silver  -> athena  [style=dashed, label="projeção de\npartições"];
+  athena  -> analista;
+}
