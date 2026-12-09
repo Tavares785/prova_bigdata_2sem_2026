@@ -1,0 +1,5 @@
+Data/hora: 2026-12-09 02:40:59 -03
+{
+    "Account": "************",
+    "Arn": "arn:aws:sts::************:assumed-role/voclabs/<sessao>"
+}

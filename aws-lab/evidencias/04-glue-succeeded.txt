@@ -1,0 +1,38 @@
+Data/hora: 2026-12-09 02:27:12 -03
+Execução Glue: jr_8741b1cac14f6613bb2a3872dbf29c16cca1127dfb9f4c28d0d38fd8612c5c67
+Estado Glue: RUNNING
+Estado Glue: RUNNING
+Estado Glue: RUNNING
+Estado Glue: RUNNING
+Estado Glue: RUNNING
+Estado Glue: RUNNING
+Estado Glue: RUNNING
+Estado Glue: RUNNING
+Estado Glue: RUNNING
+Estado Glue: RUNNING
+Estado Glue: RUNNING
+Estado Glue: RUNNING
+Estado Glue: RUNNING
+Estado Glue: RUNNING
+Estado Glue: SUCCEEDED
+Estado crawler: RUNNING
+Estado crawler: RUNNING
+Estado crawler: RUNNING
+Estado crawler: READY
+
+Métricas da execução: 2026-12-09 02:38:31 -03
+----------------------------------------------------------
+|                        GetJobRun                       |
++-------------------+------------------------------------+
+|  Completed        |  2026-12-09T02:32:39.046000-03:00  |
+|  DPUSeconds       |  632.0                             |
+|  ExecutionSeconds |  316                               |
+|  Started          |  2026-12-09T02:27:15.521000-03:00  |
+|  State            |  SUCCEEDED                         |
+|  WorkerType       |  G.1X                              |
+|  Workers          |  2                                 |
++-------------------+------------------------------------+
+
+Job: mf-9aec59b5-print-etl
+Crawler: mf-9aec59b5-print-gold-crawler
+Região: us-east-1
