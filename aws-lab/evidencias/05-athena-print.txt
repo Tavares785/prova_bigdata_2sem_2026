@@ -1,0 +1,24 @@
+Data/hora: 2026-12-09 02:35:41 -03
+unpartitioned query id: 76213bed-a347-4fb3-abaa-c141ccfa5b5e
+unpartitioned estado: SUCCEEDED
+|  ExecutionTimeMs | ScannedBytes   |
+|  702             |  419607        |
+|  category    |  revenue    |
+|  casa        |  223565.87  |
+|  eletronicos |  228451.21  |
+|  esporte     |  218189.3   |
+|  livros      |  223501.34  |
+|  moda        |  236092.21  |
+partitioned query id: e2398161-8cdb-4135-baa9-95d3b0283163
+partitioned estado: SUCCEEDED
+|  ExecutionTimeMs | ScannedBytes   |
+|  792             |  23959         |
+|  category    |  revenue    |
+|  casa        |  223565.87  |
+|  eletronicos |  228451.21  |
+|  esporte     |  218189.3   |
+|  livros      |  223501.34  |
+|  moda        |  236092.21  |
+Database Glue: mf-9aec59b5-print_catalog
+Bucket Athena: mf-bigdata-9aec59b5-20261209-print
+Região: us-east-1

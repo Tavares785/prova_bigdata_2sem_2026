@@ -29,4 +29,14 @@ credentials
 *.pem
 *.key
 
+# Arquivos locais de instrucoes e enunciado, mantidos fora do versionamento
+/.kiro/
+/.github/
+/.cursor/
+/AGENTS.md
+/AGENTES.md
+/CLAUDE.md
+/GEMINI.md
+/README.md
+/READEME.md
 .DS_Store

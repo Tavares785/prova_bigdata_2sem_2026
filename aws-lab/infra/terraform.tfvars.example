@@ -1,0 +1,4 @@
+region       = "us-east-1"
+lab_role_arn = "arn:aws:iam::123456789012:role/LabRole"
+bucket_name  = "mercadofacil-seu-ra-unico-2026"
+project_name = "mercadofacil"

@@ -1,0 +1,12 @@
+Data/hora: 2026-12-09 02:41:10 -03
+Bucket: s3://mf-bigdata-9aec59b5-20261209-print/raw/ (us-east-1)
+2026-12-09 02:19:34  653947457 raw/events.jsonl
+2026-12-09 02:19:34   88883519 raw/events.parquet
+2026-12-09 02:19:34   62790154 raw/features.parquet
+2026-12-09 02:19:36   35255819 raw/products.json
+2026-12-09 02:19:34    2458079 raw/products.parquet
+2026-12-09 02:19:36  150439717 raw/reviews.jsonl
+2026-12-09 02:25:37    5231908 raw/titles.txt
+
+Total Objects: 7
+   Total Size: 999006653

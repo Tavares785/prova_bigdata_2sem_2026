@@ -1,0 +1,8 @@
+Data/hora: 2026-12-09 02:18:17 -03
+Plan: 6 to add, 0 to change, 0 to destroy.
+  + glue_database_name = "mf-9aec59b5-print_catalog"
+Apply complete! Resources: 6 added, 0 changed, 0 destroyed.
+bucket_name = "mf-bigdata-9aec59b5-20261209-print"
+glue_crawler_name = "mf-9aec59b5-print-gold-crawler"
+glue_database_name = "mf-9aec59b5-print_catalog"
+glue_job_name = "mf-9aec59b5-print-etl"
